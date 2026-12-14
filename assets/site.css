@@ -408,13 +408,17 @@ html:not(.js) .filters { display: none; }
 .world__stage { position: relative; isolation: isolate; overflow: clip; }
 .world__intro { display: grid; justify-items: center; align-content: center; gap: var(--space-md); padding: var(--space-xl) 1rem; text-align: center; }
 .world__logo { position: relative; width: min(84vw, 58vh, 560px); aspect-ratio: 1; transform-origin: 49.8% 34.45%; }
-.world__logo img, .world__laser { position: absolute; inset: 0; width: 100%; height: 100%; }
+.world__logo > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.world__logo-vec { opacity: 0; visibility: hidden; }
+/* Jede Logo-Ebene ist eine eigene GPU-Ebene: Scroll-Zoom und Laser-Animation
+   lösen kein Neuzeichnen der anderen Ebenen aus (flüssig auf dem Handy). */
+.scene-3d .world__logo > * { will-change: transform, opacity; }
+.scene-3d .world__logo.is-reraster > * { will-change: auto; }
 
-/* Laser: Grundanimation (Flackern, Funkeln) + Scroll-Intensität über --a */
+/* Laser: Grundanimation (Flackern, Funkeln); Scroll-Intensität setzt site.js */
 .world__laser * { transform-box: fill-box; transform-origin: center; }
-.lz-beam-s { transform-origin: 50% 0; transform: scaleX(calc(1 + var(--a, 0) * 1.8)); }
+.lz-beam-s { transform-origin: 50% 0; }
 .lz-beam { animation: lz-flicker 0.14s steps(2, jump-none) infinite alternate; }
-.lz-spark-s { transform: scale(calc(1 + var(--a, 0) * 1.4)) rotate(calc(var(--a, 0) * 135deg)); }
 .lz-spark { animation: lz-twinkle 1.4s ease-in-out infinite alternate; }
 .lz-glow, .lz-nozzle { animation: lz-pulse 1.1s ease-in-out infinite alternate; }
 @keyframes lz-flicker { from { opacity: 0.72; } to { opacity: 1; } }
@@ -422,7 +426,7 @@ html:not(.js) .filters { display: none; }
 @keyframes lz-pulse { from { opacity: 0.45; transform: scale(0.8); } to { opacity: 0.95; transform: scale(1.2); } }
 .world__flash { display: none; }
 .scene-3d .world__flash {
-  display: block; position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0;
+  display: block; position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; will-change: opacity;
   background: radial-gradient(circle at 50% 46%, hsl(38 100% 92%) 0%, hsl(24 100% 60%) 22%, hsl(20 92% 50% / 0.6) 45%, transparent 75%);
 }
 .world__intro h1 { font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3rem); max-width: 22ch; }
@@ -444,6 +448,7 @@ html:not(.js) .filters { display: none; }
 .scene-3d .world__stage { position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); perspective: 1000px; perspective-origin: 50% 46%; }
 .scene-3d .world__intro { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .scene-3d .world__intro a { pointer-events: auto; }
+.scene-3d .world__intro > :not(.world__logo) { will-change: opacity; }
 .scene-3d .world__space { position: absolute; inset: 0; width: auto; display: block; padding: 0; transform-style: preserve-3d; }
 .scene-3d .world__item, .scene-3d .world__final, .scene-3d .world__spark { position: absolute; left: 50%; top: 46%; will-change: transform, opacity; opacity: 0; }
 .scene-3d .world__item { width: clamp(200px, 28vw, 380px); }
@@ -451,18 +456,17 @@ html:not(.js) .filters { display: none; }
 .scene-3d .world__spark { display: block; width: 18px; height: 18px; color: var(--accent-primary); }
 .scene-3d .world__floor {
   display: block; position: absolute; z-index: -1; left: -150%; right: -150%; top: 62%; height: 300vh;
-  transform-origin: 50% 0; opacity: var(--world-in, 0);
-  background-image: linear-gradient(hsl(220 8% 22%) 1px, transparent 1px), linear-gradient(90deg, hsl(220 8% 22%) 1px, transparent 1px);
-  background-size: 96px 96px;
-  -webkit-mask-image: linear-gradient(transparent, #000 25%);
-          mask-image: linear-gradient(transparent, #000 25%);
+  transform-origin: 50% 0; opacity: 0; will-change: transform, opacity;
+  /* Ausblenden zum Horizont per Verlauf statt mask-image (spart eine Masken-Ebene) */
+  background-image: linear-gradient(var(--plate), transparent 25%), linear-gradient(hsl(220 8% 22%) 1px, transparent 1px), linear-gradient(90deg, hsl(220 8% 22%) 1px, transparent 1px);
+  background-size: 100% 100%, 96px 96px, 96px 96px;
 }
 .scene-3d .world__glow {
-  display: block; position: absolute; inset: 0; z-index: -1; opacity: var(--world-in, 0);
+  display: block; position: absolute; inset: 0; z-index: -1; opacity: 0; will-change: opacity;
   background: radial-gradient(70% 26% at 50% 62%, hsl(20 92% 54% / 0.22), transparent 70%);
 }
 .scene-3d .world__hud {
-  display: flex; align-items: center; gap: var(--space-sm); position: absolute; z-index: 4; opacity: 0;
+  display: flex; align-items: center; gap: var(--space-sm); position: absolute; z-index: 4; opacity: 0; will-change: opacity;
   top: var(--space-md); left: 50%; width: min(100% - 2rem, 1200px); transform: translateX(-50%);
 }
 .world__track { flex: 1; max-width: 240px; height: 2px; background: hsl(220 7% 22%); border-radius: 1px; overflow: hidden; }

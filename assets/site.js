@@ -83,8 +83,13 @@
   const initWorld = (el) => {
     const stage = el.querySelector('.world__stage');
     const logo = el.querySelector('.world__logo');
+    const raster = logo.querySelector('.world__logo-img');
+    const laser = logo.querySelector('.world__laser');
+    const beam = laser.querySelector('.lz-beam-s');
+    const spark = laser.querySelector('.lz-spark-s');
     const introText = [...el.querySelectorAll('.world__intro > :not(.world__logo)')];
     const floor = el.querySelector('.world__floor');
+    const glow = el.querySelector('.world__glow');
     const hud = el.querySelector('.world__hud');
     const bar = el.querySelector('.world__bar');
     const flash = el.querySelector('.world__flash');
@@ -93,17 +98,53 @@
     }));
     const D = 700;
     const T = Math.max(...things.map((t) => t.z)) * D;
+
+    // Im Ruhezustand zeigt das Original-Logo (Pixelbild, 1:1). Beim Zoomen blendet
+    // die Vektorfassung ein, damit es auch bei 25-facher Vergrößerung scharf bleibt.
+    const vec = new Image();
+    vec.className = 'world__logo-vec';
+    vec.alt = '';
+    vec.decoding = 'async';
+    vec.width = vec.height = 2508;
+    vec.src = logo.dataset.vector;
+    raster.after(vec);
+
+    // Die GPU skaliert die Logo-Ebenen beim Scrollen (flüssig). Nur in größeren
+    // Stufen und sobald das Scrollen ruht, werden sie neu und damit scharf gerastert.
+    let rasterScale = 1, scale = 1, idle = 0;
+    const reraster = () => {
+      rasterScale = scale;
+      logo.classList.add('is-reraster');
+      requestAnimationFrame(() => logo.classList.remove('is-reraster'));
+    };
+    const settle = () => { if (Math.abs(scale / rasterScale - 1) > 0.04) reraster(); };
+
+    const set = (n, prop, v) => { if (n.style[prop] !== v) n.style[prop] = v; };
+
     return (p) => {
       const a = clamp(p / 0.24);              // Zoom durch das Logo
       const b = clamp((p - 0.18) / 0.82);     // Flug durch die Produktwelt
       const W = stage.clientWidth, H = stage.clientHeight;
       const inn = clamp((a - 0.55) / 0.45);
-      logo.style.transform = `scale(${1 + 24 * a ** 3})`;
-      logo.style.opacity = clamp(1 - (a - 0.7) / 0.3);
+
+      scale = 1 + 24 * a ** 3;
+      const fade = clamp(1 - (a - 0.7) / 0.3);
+      const v = clamp((scale - 1.02) / 0.45);
+      logo.style.transform = `scale(${scale})`;
+      set(raster, 'opacity', String(v >= 1 ? 0 : fade));
+      set(vec, 'opacity', String(fade * v));
+      set(vec, 'visibility', v > 0 ? 'visible' : 'hidden');
+      set(laser, 'opacity', String(fade));
+      if (scale / rasterScale > 1.7 || rasterScale / scale > 1.7) reraster();
+      clearTimeout(idle);
+      idle = setTimeout(settle, 160);
+
+      beam.style.transform = `scaleX(${1 + a * 1.8})`;
+      spark.style.transform = `scale(${1 + a * 1.4}) rotate(${a * 135}deg)`;
       introText.forEach((n) => { n.style.opacity = clamp(1 - a * 4); });
-      el.style.setProperty('--world-in', inn);
-      el.style.setProperty('--a', a.toFixed(4));
+      floor.style.opacity = glow.style.opacity = inn;
       flash.style.opacity = clamp(1 - Math.abs(a - 0.86) / 0.2) * 0.95;
+
       const dist = b * T;
       floor.style.transform = `rotateX(84deg) translateY(${(dist * 0.6) % 96 - 96}px)`;
       hud.style.opacity = clamp(b * 8) * clamp((0.97 - b) * 12);
@@ -114,11 +155,13 @@
           ? clamp((eff + 1.1 * D) / (0.7 * D))
           : clamp((eff + 2.5 * D) / (0.8 * D)) * clamp(1 - (eff - 150) / 400);
         o *= inn;
+        if (o < 0.02 && t.hidden) continue;   // unsichtbare Elemente nicht anfassen
+        t.hidden = o < 0.02;
         const x = t.x * Math.min(W * 0.24, 360);
         const y = t.y * Math.min(H * 0.16, 110);
         t.n.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, ${eff}px)`;
         t.n.style.opacity = o;
-        t.n.style.visibility = o < 0.02 ? 'hidden' : 'visible';
+        t.n.style.visibility = t.hidden ? 'hidden' : 'visible';
         t.n.style.pointerEvents = o > 0.6 ? 'auto' : 'none';
       }
     };
