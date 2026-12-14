@@ -87,6 +87,7 @@
     const floor = el.querySelector('.world__floor');
     const hud = el.querySelector('.world__hud');
     const bar = el.querySelector('.world__bar');
+    const flash = el.querySelector('.world__flash');
     const things = [...el.querySelectorAll('[data-z]')].map((n) => ({
       n, z: +n.dataset.z, x: +(n.dataset.x || 0), y: +(n.dataset.y || 0), final: n.hasAttribute('data-final'),
     }));
@@ -101,6 +102,8 @@
       logo.style.opacity = clamp(1 - (a - 0.7) / 0.3);
       introText.forEach((n) => { n.style.opacity = clamp(1 - a * 4); });
       el.style.setProperty('--world-in', inn);
+      el.style.setProperty('--a', a.toFixed(4));
+      flash.style.opacity = clamp(1 - Math.abs(a - 0.86) / 0.2) * 0.95;
       const dist = b * T;
       floor.style.transform = `rotateX(84deg) translateY(${(dist * 0.6) % 96 - 96}px)`;
       hud.style.opacity = clamp(b * 8) * clamp((0.97 - b) * 12);
