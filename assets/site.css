@@ -365,7 +365,8 @@ html:not(.js) .filters { display: none; }
 .contact-aside a { text-decoration-color: var(--accent-primary); text-underline-offset: 3px; }
 
 /* ---------- Rechtliches ---------- */
-.legal { display: grid; gap: var(--space-lg); max-width: 65ch; }
+.legal { display: grid; gap: var(--space-lg); }
+.legal > section { max-width: 65ch; }
 .legal section { display: grid; gap: var(--space-xs); }
 .legal p, .legal address { color: var(--text-muted); font-style: normal; }
 
@@ -513,3 +514,15 @@ html:not(.js) .filters { display: none; }
 .scene-3d .plate-bg::before { position: sticky; display: block; top: var(--header-h); height: calc(100svh - var(--header-h)); margin-bottom: calc(-100svh + var(--header-h)); }
 .prism__face { border-color: hsl(220 7% 22%); }
 html:not(.scene-3d) .world__cue { display: none; }
+
+/* Rechtstexte */
+.legal h2 { font-size: 1.25rem; }
+.legal section { gap: var(--space-sm); }
+.legal a { color: var(--accent-text); text-underline-offset: 3px; }
+.legal strong { color: var(--text-primary); font-weight: 600; }
+.blank { /* fehlende Pflichtangabe, deutlich markiert */
+  display: inline-block; padding: 0 var(--space-xs); border: 1px dashed var(--accent-primary); border-radius: var(--radius-sm);
+  color: var(--accent-text); font-size: 0.9375rem;
+}
+.form__note { color: var(--text-muted); font-size: var(--fs-small); }
+.form__note a { color: var(--accent-text); text-underline-offset: 3px; }
