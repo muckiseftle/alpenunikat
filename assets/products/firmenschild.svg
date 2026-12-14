@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Gebürstetes Aluminiumschild mit graviertem Logo und Schrift">
+<ellipse cx="200" cy="262" rx="150" ry="13" fill="#000" opacity=".16"/>
+<defs><linearGradient id="al" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(220 8% 86%)"/><stop offset=".5" stop-color="hsl(220 6% 74%)"/><stop offset="1" stop-color="hsl(220 8% 84%)"/></linearGradient></defs>
+<rect x="56" y="78" width="288" height="144" rx="8" fill="hsl(220 8% 52%)" transform="translate(6 8)"/>
+<rect x="56" y="78" width="288" height="144" rx="8" fill="url(#al)"/>
+<path d="M56 100h288M56 124h288M56 148h288M56 172h288M56 196h288" stroke="#fff" stroke-width="1" opacity=".25"/>
+<g fill="hsl(220 8% 74%)" stroke="hsl(220 8% 52%)" stroke-width="2"><circle cx="76" cy="98" r="8"/><circle cx="324" cy="98" r="8"/><circle cx="76" cy="202" r="8"/><circle cx="324" cy="202" r="8"/></g>
+<g fill="none" stroke="hsl(220 10% 30%)" stroke-width="3" stroke-linejoin="round" transform="translate(128 150)"><path d="M0-34 30-17v34L0 34-30 17v-34z"/><path d="M-30-17 0 0l30-17M0 0v34"/></g>
+<text x="176" y="146" font-family="system-ui,sans-serif" font-weight="800" font-size="26" letter-spacing="1" fill="hsl(220 10% 26%)">IHR LOGO</text>
+<rect x="176" y="160" width="120" height="6" rx="3" fill="hsl(220 10% 40%)"/>
+<rect x="176" y="174" width="84" height="6" rx="3" fill="hsl(220 10% 52%)"/>
+</svg>

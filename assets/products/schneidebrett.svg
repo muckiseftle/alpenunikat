@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Schneidebrett aus Holz mit gravierter Bergsilhouette">
+<ellipse cx="215" cy="236" rx="160" ry="13" fill="#000" opacity=".16"/>
+<path d="M109 184h260v18H109z" fill="hsl(25 52% 54%)"/>
+<path d="M330 112l39 72v18l-39-72z" fill="hsl(21 46% 38%)"/>
+<g transform="matrix(1 0 .3 .55 70 112)">
+<rect width="260" height="130" rx="8" fill="hsl(28 60% 66%)"/>
+<path d="M0 22c60 6 140-6 260 2M0 50c80-6 160 8 260-2M0 84c70 5 150-5 260 3M0 110c90-4 170 6 260-1" fill="none" stroke="hsl(25 52% 54%)" stroke-width="1.6" opacity=".5"/>
+<path d="M30 104 74 58l18 16 34-46 34 40 16-12 42 48" fill="none" stroke="hsl(18 48% 24%)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M112 46l14-18 10 12" fill="none" stroke="hsl(18 48% 24%)" stroke-width="2.5" opacity=".7"/>
+<ellipse cx="232" cy="65" rx="11" ry="11" fill="hsl(21 46% 38%)"/>
+</g>
+</svg>

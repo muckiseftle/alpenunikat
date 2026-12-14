@@ -3,824 +3,145 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alpenunikat – CNC-Fräsen, 3D-Druck &amp; Lasergravur</title>
-<meta name="claude:search" content="Website der Werkstatt Alpenunikat: CNC-Fräsen, 3D-Druck und Lasergravur als Einzelstück oder Kleinserie. Dunkles, industrielles Design in Stahlgrau mit orangem Laser-Akzent, mit technischer Zeichnung einer Portalfräse, Maschinenpark, Ablauf und Anfrageformular. Ähnlich einer Handwerks- oder Maker-Landingpage.">
-<meta name="description" content="Alpenunikat – die Werkstatt von Markus Kiechle. Einzelstücke, Ersatzteile und Kleinserien per CNC-Fräse (vhf 450 Classic), Multi-Material-3D-Druck (Snapmaker U1) und selbst gebautem Laser.">
-<meta name="theme-color" content="#101113">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Alpenunikat – CNC-Fräsen, 3D-Druck &amp; Lasergravur">
-<meta property="og:description" content="Einzelstücke, Ersatzteile und Kleinserien aus der Werkstatt von Markus Kiechle.">
+<title>Alpenunikat – Gefräst, gelasert, gedruckt</title>
+<meta name="claude:search" content="Mehrseitige Website der Werkstatt Alpenunikat für Produkte aus CNC-Fräsen, 3D-Druck und Lasergravur: Startseite, Produktkatalog mit Filter, Werkstatt, Über mich und Kontakt. Modernes Markendesign in Stahlgrau mit Laser-Orange, hell und dunkel, mit Würfel- und Bergmotiven aus dem Logo. Ähnlich einer Maker- oder Manufaktur-Website.">
+<meta name="description" content="Produkte und Einzelanfertigungen aus der Werkstatt von Markus Kiechle: CNC-Fräsen, 3D-Druck und Lasergravur.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101113">
+<meta property="og:title" content="Alpenunikat – Gefräst, gelasert, gedruckt">
+<meta property="og:description" content="Produkte und Einzelanfertigungen aus der Werkstatt von Markus Kiechle: CNC-Fräsen, 3D-Druck und Lasergravur.">
 <meta property="og:image" content="assets/og-image.jpg">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" as="image" href="assets/logo-640.webp" imagesrcset="assets/logo-640.webp 640w, assets/logo-1200.webp 1200w" imagesizes="(min-width: 960px) 520px, 88vw" fetchpriority="high">
+<link rel="stylesheet" href="assets/site.css">
 <script>document.documentElement.classList.add('js')</script>
-<style>
-/* ==========================================================================
-   Design-Tokens
-   ========================================================================== */
-:root {
-  color-scheme: dark;
-
-  /* Farben – abgeleitet aus dem Logo: gebürsteter Stahl, Laser-/Filament-Orange, Holz */
-  --bg-primary:    hsl(220 8% 7%);    /* 60 % – Werkstatt-Schwarz, leicht kühl getönt */
-  --bg-surface:    hsl(220 8% 10%);   /* 30 % – Flächen, Panels */
-  --bg-raised:     hsl(220 7% 14%);   /* Eingabefelder, Hover */
-  --text-primary:  hsl(220 12% 93%);  /* Stahl hell – 16.0:1 auf bg-primary */
-  --text-muted:    hsl(220 7% 68%);   /* Stahl matt  –  8.1:1 auf bg-primary, 7.4:1 auf surface */
-  --border-subtle: hsl(220 7% 19%);
-  --border-strong: hsl(220 7% 32%);
-  --accent-primary: hsl(20 92% 54%);  /* 10 % – Laser-Orange – 6.6:1 auf bg-primary */
-  --accent-hover:   hsl(24 96% 62%);
-  --accent-ink:     hsl(220 20% 8%);  /* Text auf Orange – 6.9:1 */
-  --wood:           hsl(22 55% 58%);  /* Holzton aus dem Logo, nur in Illustrationen */
-
-  /* Abstände – 8pt-Grid */
-  --space-2xs: 0.25rem;  /*   4px */
-  --space-xs:  0.5rem;   /*   8px */
-  --space-sm:  1rem;     /*  16px */
-  --space-md:  1.5rem;   /*  24px */
-  --space-lg:  2.5rem;   /*  40px */
-  --space-xl:  4rem;     /*  64px */
-  --space-2xl: 6rem;     /*  96px */
-  --space-3xl: 8rem;     /* 128px */
-
-  --section-gap: var(--space-xl);
-
-  /* Typografie */
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
-  --fs-h1: clamp(2.25rem, 1.5rem + 3.4vw, 4rem);
-  --fs-h2: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
-  --fs-h3: 1.25rem;
-  --fs-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
-  --fs-small: 0.875rem;
-
-  /* Form & Bewegung */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur: 400ms;
-  --header-h: 4.5rem;
-}
-@media (min-width: 48rem) {
-  :root { --section-gap: var(--space-2xl); }
-}
-@media (min-width: 75rem) {
-  :root { --section-gap: var(--space-3xl); }
-}
-
-/* ==========================================================================
-   Basis
-   ========================================================================== */
-*, *::before, *::after { box-sizing: border-box; }
-* { margin: 0; min-width: 0; }
-
-html {
-  -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + var(--space-sm));
-}
-body {
-  background: var(--bg-primary);
-  color: var(--text-primary);
-  font: 400 1rem/1.6 var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
-}
-img, svg { display: block; max-width: 100%; }
-img { height: auto; }
-a { color: inherit; }
-button, input, textarea, select { font: inherit; color: inherit; }
-
-h1, h2, h3 { text-wrap: balance; font-weight: 700; }
-h1 { font-size: var(--fs-h1); line-height: 1.08; letter-spacing: -0.03em; }
-h2 { font-size: var(--fs-h2); line-height: 1.12; letter-spacing: -0.025em; }
-h3 { font-size: var(--fs-h3); line-height: 1.25; letter-spacing: -0.01em; }
-p, li, dd { text-wrap: pretty; }
-p { max-width: 65ch; }
-
-:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 3px;
-  border-radius: var(--radius-sm);
-}
-
-.container { width: min(100% - 2rem, 1200px); margin-inline: auto; }
-
-.visually-hidden {
-  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-}
-
-.skip-link {
-  position: absolute; z-index: 100; left: var(--space-sm); top: var(--space-sm);
-  padding: var(--space-xs) var(--space-sm);
-  background: var(--accent-primary); color: var(--accent-ink);
-  font-weight: 600; border-radius: var(--radius-sm);
-  transform: translateY(-200%);
-  transition: transform 200ms var(--ease-out);
-}
-.skip-link:focus-visible { transform: translateY(0); }
-
-/* ==========================================================================
-   Bausteine
-   ========================================================================== */
-.kicker {
-  color: var(--accent-primary);
-  font-size: var(--fs-small);
-  font-weight: 600;
-  margin-bottom: var(--space-xs);
-}
-.section-head { display: grid; gap: var(--space-sm); margin-bottom: var(--space-lg); }
-.section-head p { color: var(--text-muted); font-size: var(--fs-lead); }
-.section { padding-block: var(--section-gap); }
-.section + .section { border-top: 1px solid var(--border-subtle); }
-
-.below-fold { content-visibility: auto; contain-intrinsic-size: auto 900px; }
-
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
-  min-height: 48px; padding: var(--space-xs) var(--space-md);
-  border: 1px solid transparent; border-radius: var(--radius-sm);
-  font-weight: 600; text-decoration: none; cursor: pointer;
-  transition: transform 250ms var(--ease-out), background-color 200ms, border-color 200ms, color 200ms;
-}
-.btn svg { width: 1.125rem; height: 1.125rem; transition: transform 250ms var(--ease-out); }
-.btn:hover svg { transform: translateX(3px); }
-.btn:active { transform: translateY(1px); }
-.btn--primary { background: var(--accent-primary); color: var(--accent-ink); }
-.btn--primary:hover { background: var(--accent-hover); }
-.btn--ghost { border-color: var(--border-strong); color: var(--text-primary); }
-.btn--ghost:hover { border-color: var(--text-muted); background: var(--bg-surface); }
-
-.tags { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-xs); padding: 0; list-style: none; color: var(--text-muted); font-size: var(--fs-small); }
-.tags li:not(:last-child)::after { content: "·"; margin-left: var(--space-xs); color: var(--border-strong); }
-
-.spec { display: grid; border-top: 1px solid var(--border-subtle); }
-.spec div {
-  display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: var(--space-sm);
-  padding-block: var(--space-sm); border-bottom: 1px solid var(--border-subtle);
-}
-.spec dt { color: var(--text-muted); font-size: var(--fs-small); padding-top: 2px; }
-.spec dd { font-weight: 500; overflow-wrap: anywhere; hyphens: auto; }
-@media (max-width: 30rem) {
-  .spec div, .contact-aside .spec div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
-}
-
-/* ==========================================================================
-   Header
-   ========================================================================== */
-.site-header {
-  position: sticky; top: 0; z-index: 50;
-  background: hsl(220 8% 7% / 0.85);
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border-subtle);
-}
-.site-header .container {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);
-  min-height: var(--header-h);
-}
-.brand {
-  display: inline-flex; align-items: center; gap: var(--space-xs);
-  min-height: 44px; text-decoration: none;
-  font-weight: 700; letter-spacing: 0.14em; font-size: 0.9375rem;
-}
-.brand img { width: 40px; height: 40px; }
-
-.nav-toggle {
-  display: inline-grid; place-items: center; width: 48px; height: 48px;
-  background: none; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); cursor: pointer;
-}
-.nav-toggle svg { width: 24px; height: 24px; }
-.nav-toggle .bar { transition: transform 300ms var(--ease-out), opacity 200ms; transform-origin: center; transform-box: fill-box; }
-.nav-toggle[aria-expanded="true"] .bar-1 { transform: translateY(6px) rotate(45deg); }
-.nav-toggle[aria-expanded="true"] .bar-2 { opacity: 0; }
-.nav-toggle[aria-expanded="true"] .bar-3 { transform: translateY(-6px) rotate(-45deg); }
-
-.site-nav ul { list-style: none; padding: 0; }
-.site-nav a {
-  display: flex; align-items: center; min-height: 44px;
-  text-decoration: none; color: var(--text-muted); font-weight: 500;
-  transition: color 200ms;
-}
-.site-nav a:hover, .site-nav a[aria-current="true"] { color: var(--text-primary); }
-.site-nav .btn { color: var(--accent-ink); }
-
-@media (max-width: 55.99rem) {
-  .js .site-nav {
-    position: absolute; inset: 100% 0 auto 0;
-    background: var(--bg-primary); border-bottom: 1px solid var(--border-subtle);
-    padding: var(--space-xs) 1rem var(--space-md);
-    transform: translateY(-8px); opacity: 0; visibility: hidden;
-    transition: transform 300ms var(--ease-out), opacity 200ms, visibility 0s 300ms;
-  }
-  .js .site-nav.is-open { transform: none; opacity: 1; visibility: visible; transition: transform 300ms var(--ease-out), opacity 200ms; }
-  .site-nav ul { display: grid; gap: var(--space-2xs); }
-  .site-nav li:last-child { margin-top: var(--space-xs); }
-  .site-nav .btn { width: 100%; }
-  html:not(.js) .nav-toggle { display: none; }
-  html:not(.js) .site-header .container { flex-wrap: wrap; padding-block: var(--space-xs); }
-  html:not(.js) .site-nav ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-md); }
-}
-@media (min-width: 56rem) {
-  .nav-toggle { display: none; }
-  .site-nav ul { display: flex; align-items: center; gap: var(--space-md); }
-  .site-nav .btn { min-height: 44px; padding-inline: var(--space-sm); }
-}
-
-/* ==========================================================================
-   Hero
-   ========================================================================== */
-.hero { position: relative; isolation: isolate; padding-block: var(--space-xl); overflow: clip; }
-.hero::before { /* Werkbank-Raster */
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background:
-    linear-gradient(var(--border-subtle) 1px, transparent 1px) 0 0 / 32px 32px,
-    linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px) 0 0 / 32px 32px;
-  opacity: 0.55;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, #000 10%, transparent 75%);
-          mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, #000 10%, transparent 75%);
-}
-.hero__grid {
-  display: grid; align-items: center; gap: var(--space-lg);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
-}
-.hero__copy { display: grid; gap: var(--space-md); }
-.hero__copy h1 { max-width: 14ch; }
-.hero__lead { color: var(--text-muted); font-size: var(--fs-lead); }
-.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
-.hero__facts {
-  display: flex; flex-wrap: wrap;
-  gap: var(--space-sm) var(--space-lg); padding: var(--space-md) 0 0; margin-top: var(--space-xs);
-  border-top: 1px solid var(--border-subtle); list-style: none;
-}
-.hero__facts strong { display: block; font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.02em; }
-.hero__facts span { color: var(--text-muted); font-size: var(--fs-small); }
-
-.hero__emblem { position: relative; justify-self: center; width: min(100%, 520px); }
-.hero__emblem img {
-  width: 100%; aspect-ratio: 1;
-  -webkit-mask-image: radial-gradient(closest-side, #000 82%, transparent 100%);
-          mask-image: radial-gradient(closest-side, #000 82%, transparent 100%);
-}
-.hero__emblem::after { /* Laserschein */
-  content: ""; position: absolute; left: 50%; top: 34%; width: 40%; aspect-ratio: 1; z-index: -1;
-  background: radial-gradient(closest-side, hsl(20 92% 54% / 0.22), transparent);
-  transform: translate(-50%, -50%);
-  animation: glow 3.2s var(--ease-out) infinite alternate;
-}
-@keyframes glow { from { opacity: 0.5; } to { opacity: 1; } }
-
-/* ==========================================================================
-   Verfahren
-   ========================================================================== */
-.processes {
-  display: grid; gap: var(--space-lg) var(--space-md);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  list-style: none; padding: 0;
-}
-.process { display: grid; align-content: start; gap: var(--space-sm); padding-top: var(--space-md); border-top: 1px solid var(--border-strong); }
-.process__icon {
-  display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: var(--space-xs);
-  border: 1px solid var(--border-strong); border-radius: var(--radius-sm); color: var(--accent-primary);
-}
-.process__icon svg { width: 28px; height: 28px; }
-.process p { color: var(--text-muted); }
-
-/* ==========================================================================
-   Maschinenpark
-   ========================================================================== */
-.machine-feature {
-  display: grid; gap: var(--space-lg); align-items: center;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-  margin-bottom: var(--space-xl);
-}
-.machine-feature__copy { display: grid; gap: var(--space-md); }
-.machine-feature__copy p { color: var(--text-muted); }
-.machine-feature__copy h3 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem); letter-spacing: -0.025em; line-height: 1.15; }
-.machine-feature__copy .kicker { margin-bottom: calc(-1 * var(--space-sm)); }
-.blueprint {
-  background:
-    linear-gradient(hsl(220 7% 15%) 1px, transparent 1px) 0 0 / 24px 24px,
-    linear-gradient(90deg, hsl(220 7% 15%) 1px, transparent 1px) 0 0 / 24px 24px,
-    var(--bg-surface);
-  border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
-  padding: var(--space-sm);
-}
-.blueprint figcaption { color: var(--text-muted); font-size: var(--fs-small); padding: var(--space-xs) var(--space-xs) 0; }
-.blueprint svg { width: 100%; height: auto; aspect-ratio: 640 / 420; }
-
-/* Illustrations-Klassen (SVG) */
-.m-frame  { fill: hsl(220 6% 18%); stroke: hsl(220 8% 46%); stroke-width: 1.5; }
-.m-steel  { fill: hsl(220 6% 30%); stroke: hsl(220 10% 72%); stroke-width: 1.5; }
-.m-light  { fill: hsl(220 8% 78%); stroke: hsl(220 10% 92%); stroke-width: 1; }
-.m-dark   { fill: hsl(220 8% 9%); }
-.m-line   { fill: none; stroke: hsl(220 8% 46%); stroke-width: 1.5; }
-.m-thin   { fill: none; stroke: hsl(220 10% 72%); stroke-width: 1; }
-.m-wood   { fill: var(--wood); stroke: hsl(22 45% 40%); stroke-width: 1.5; }
-.m-grain  { fill: none; stroke: hsl(22 40% 38%); stroke-width: 1; }
-.m-accent { fill: none; stroke: var(--accent-primary); stroke-width: 2; stroke-linecap: round; }
-.m-spark  { fill: var(--accent-primary); }
-.m-label  { fill: var(--text-muted); font: 500 13px var(--font-sans); }
-.m-label--dim { fill: hsl(220 7% 72%); }
-
-.m-carriage { animation: traverse 7s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate; }
-@keyframes traverse { from { transform: translateX(-88px); } to { transform: translateX(88px); } }
-.m-spark { animation: spark 0.24s steps(2, jump-none) infinite alternate; }
-@keyframes spark { from { opacity: 0.35; } to { opacity: 1; } }
-.m-beam { animation: spark 0.6s ease-in-out infinite alternate; }
-
-@media (max-width: 34rem) { .m-label { display: none; } }
-
-.machines {
-  display: grid; gap: var(--space-md);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-}
-.machine {
-  display: grid; align-content: start; gap: var(--space-sm);
-  background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
-  padding: var(--space-md);
-}
-.machine svg { width: 100%; height: auto; aspect-ratio: 320 / 200; margin-bottom: var(--space-xs); border-bottom: 1px solid var(--border-subtle); }
-.machine p { color: var(--text-muted); }
-.machine .spec { margin-top: var(--space-xs); }
-
-/* ==========================================================================
-   Anwendungen
-   ========================================================================== */
-.split {
-  display: grid; gap: var(--space-lg);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-}
-@media (min-width: 56rem) {
-  .split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl); }
-  .split__aside { position: sticky; top: calc(var(--header-h) + var(--space-lg)); align-self: start; }
-}
-.uses { display: grid; border-top: 1px solid var(--border-subtle); }
-.uses div {
-  display: grid; gap: var(--space-2xs);
-  padding-block: var(--space-md); border-bottom: 1px solid var(--border-subtle);
-}
-.uses dt { font-weight: 600; font-size: 1.125rem; }
-.uses dd { color: var(--text-muted); }
-
-/* ==========================================================================
-   Ablauf
-   ========================================================================== */
-.steps {
-  display: grid; gap: var(--space-lg) var(--space-md); list-style: none; padding: 0; counter-reset: step;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-}
-.step { position: relative; display: grid; align-content: start; gap: var(--space-xs); counter-increment: step; }
-.step::before {
-  content: counter(step);
-  display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: var(--space-xs);
-  border: 1px solid var(--accent-primary); border-radius: 50%;
-  color: var(--accent-primary); font: 600 1rem var(--font-mono);
-  background: var(--bg-primary);
-}
-.step::after { /* Verbindungslinie */
-  content: ""; position: absolute; z-index: -1; top: 20px; left: 48px; right: var(--space-xs);
-  height: 1px; background: var(--border-strong);
-}
-@media (max-width: 55.99rem) { .step::after { display: none; } }
-.step:last-child::after { display: none; }
-.step p { color: var(--text-muted); }
-.steps { isolation: isolate; }
-
-/* ==========================================================================
-   Über
-   ========================================================================== */
-.about { display: grid; gap: var(--space-lg); grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: start; }
-.about__copy { display: grid; gap: var(--space-md); }
-.about__copy p { color: var(--text-muted); }
-.about__copy p strong { color: var(--text-primary); font-weight: 600; }
-.monogram {
-  display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--space-md); align-items: center;
-  background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
-  padding: var(--space-md);
-}
-.monogram img { width: 96px; height: 96px; border-radius: var(--radius-sm); }
-.monogram h3 { margin-bottom: var(--space-2xs); }
-.monogram p { color: var(--text-muted); font-size: var(--fs-small); }
-
-/* ==========================================================================
-   Kontakt
-   ========================================================================== */
-.contact { display: grid; gap: var(--space-xl) var(--space-lg); grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
-@media (min-width: 56rem) { .contact { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); } }
-.form { display: grid; gap: var(--space-md); }
-.form__row { display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
-.field { display: grid; gap: var(--space-xs); }
-.field label, .field legend { font-weight: 600; font-size: 0.9375rem; }
-.field input, .field textarea {
-  width: 100%; min-height: 48px; padding: var(--space-xs) var(--space-sm);
-  background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
-  font-size: 1rem; transition: border-color 200ms, background-color 200ms;
-}
-.field textarea { min-height: 160px; resize: vertical; line-height: 1.6; }
-.field input:hover, .field textarea:hover { border-color: var(--text-muted); }
-.field input:focus-visible, .field textarea:focus-visible { outline-offset: 0; border-color: var(--accent-primary); background: var(--bg-raised); }
-.field input::placeholder, .field textarea::placeholder { color: hsl(220 6% 58%); }
-fieldset.field { border: 0; padding: 0; }
-.chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-xs); }
-.chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.chip span {
-  display: inline-flex; align-items: center; min-height: 44px; padding: var(--space-xs) var(--space-sm);
-  border: 1px solid var(--border-strong); border-radius: 999px; cursor: pointer;
-  color: var(--text-muted); font-weight: 500; font-size: 0.9375rem;
-  transition: border-color 200ms, color 200ms, background-color 200ms;
-}
-.chip span:hover { border-color: var(--text-muted); color: var(--text-primary); }
-.chip input:checked + span { border-color: var(--accent-primary); color: var(--text-primary); background: hsl(20 92% 54% / 0.12); }
-.chip input:focus-visible + span { outline: 2px solid var(--accent-primary); outline-offset: 3px; }
-.form__hint { color: var(--text-muted); font-size: var(--fs-small); }
-.form__status { min-height: 1.6em; font-size: 0.9375rem; color: var(--text-primary); }
-.form__status a { color: var(--accent-primary); }
-
-.contact-aside { display: grid; gap: var(--space-md); align-content: start; }
-.contact-aside .spec dd a { text-decoration-color: var(--accent-primary); text-underline-offset: 3px; overflow-wrap: anywhere; }
-.contact-aside .spec div { grid-template-columns: minmax(0, 6rem) minmax(0, 1fr); }
-
-/* ==========================================================================
-   Footer
-   ========================================================================== */
-.site-footer { border-top: 1px solid var(--border-subtle); padding-block: var(--space-lg) var(--space-xl); color: var(--text-muted); font-size: var(--fs-small); }
-.site-footer .container { display: grid; gap: var(--space-md); }
-.ridge { width: 160px; height: auto; color: var(--text-muted); }
-.footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm) var(--space-lg); }
-.footer-row ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-md); list-style: none; padding: 0; }
-.footer-row a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-.footer-row a:hover { color: var(--text-primary); }
-
-/* ==========================================================================
-   Reveal-Animation (nur mit JS, nur ohne reduced motion)
-   ========================================================================== */
-.js [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
-.js [data-reveal].is-visible { opacity: 1; transform: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-  .js [data-reveal] { opacity: 1; transform: none; }
-}
-</style>
+<script src="assets/site.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
-
 <header class="site-header">
   <div class="container">
-    <a class="brand" href="#top" aria-label="Alpenunikat – zur Startseite">
+    <a class="brand" href="index.html" aria-current="page">
       <img src="assets/mark-96.webp" width="40" height="40" alt="" decoding="async">
-      <span>ALPENUNIKAT</span>
+      <span class="brand__word">ALPENUNIKAT<svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 5h38l4-3 2 1.5 4-3.5 4 4 2-1.5 3 2.5h43" vector-effect="non-scaling-stroke"/></svg></span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="visually-hidden">Menü</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
-        <path class="bar bar-1" d="M4 6h16"/><path class="bar bar-2" d="M4 12h16"/><path class="bar bar-3" d="M4 18h16"/>
-      </svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path class="bar b1" d="M4 6h16"/><path class="bar b2" d="M4 12h16"/><path class="bar b3" d="M4 18h16"/></svg>
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
       <ul>
-        <li><a href="#verfahren">Verfahren</a></li>
-        <li><a href="#maschinen">Maschinen</a></li>
-        <li><a href="#ablauf">Ablauf</a></li>
-        <li><a href="#ueber">Über mich</a></li>
-        <li><a class="btn btn--primary" href="#kontakt">Projekt anfragen</a></li>
+        <li><a href="produkte.html">Produkte</a></li>
+        <li><a href="werkstatt.html">Werkstatt</a></li>
+        <li><a href="ueber.html">Über mich</a></li>
+        <li><a class="btn btn--primary" href="kontakt.html">Anfragen</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
 <main id="main">
-  <!-- Hero ------------------------------------------------------------- -->
-  <section class="hero" id="top" aria-labelledby="hero-title">
-    <div class="container hero__grid">
-      <div class="hero__copy">
-        <p class="kicker">CNC-Fräsen, 3D-Druck und Lasergravur</p>
-        <h1 id="hero-title">Was Sie sich vorstellen, fertige ich als Unikat.</h1>
-        <p class="hero__lead">Alpenunikat ist die Werkstatt von Markus Kiechle. Mit einer vhf-Portalfräse, einem Multi-Material-3D-Drucker und einem selbst gebauten Laser entstehen hier Einzelstücke, Ersatzteile und Kleinserien – von der ersten Skizze bis zum fertigen Teil.</p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="#kontakt">
-            Projekt anfragen
-            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
-          </a>
-          <a class="btn btn--ghost" href="#maschinen">Maschinenpark ansehen</a>
-        </div>
-        <ul class="hero__facts">
-          <li><strong>3</strong><span>Fertigungsverfahren</span></li>
-          <li><strong>1</strong><span>Ansprechpartner</span></li>
-          <li><strong>ab 1 Stück</strong><span>bis Kleinserie</span></li>
-        </ul>
-      </div>
-      <div class="hero__emblem">
-        <img src="assets/logo-640.webp"
-             srcset="assets/logo-640.webp 640w, assets/logo-1200.webp 1200w"
-             sizes="(min-width: 960px) 520px, 88vw"
-             width="640" height="640"
-             fetchpriority="high" decoding="sync"
-             alt="Alpenunikat-Logo: Ein Würfel aus den Buchstaben M und K, an dem eine Fräse in Holz arbeitet, ein Laser graviert und ein 3D-Drucker druckt.">
-      </div>
-    </div>
-  </section>
-
-  <!-- Verfahren -------------------------------------------------------- -->
-  <section class="section below-fold" id="verfahren" aria-labelledby="verfahren-title">
+  <section class="hero" aria-labelledby="hero-title">
+    <svg class="deco-cube" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".6" stroke-linejoin="round">
+<path d="M100 4l83 48v96l-83 48-83-48V52z"/><path d="M100 22l67 38.5v79L100 178l-67-38.5v-79z"/>
+<path d="M17 52l83 48 83-48M100 100v96"/><path d="M33 60.5 100 99l67-38.5M100 99v79" opacity=".6"/></svg>
     <div class="container">
-      <div class="section-head" data-reveal>
-        <p class="kicker">Verfahren</p>
-        <h2 id="verfahren-title">Drei Verfahren. Eine Werkstatt.</h2>
-        <p>Jedes Material verlangt ein anderes Werkzeug. Ich wähle das Verfahren, das für Ihr Teil am besten passt – oder kombiniere sie.</p>
+      <div class="hero__grid">
+        <div class="hero__copy">
+          <p class="kicker"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Werkstatt Markus Kiechle</p>
+          <h1 id="hero-title">Gefräst, gelasert, gedruckt. Als Unikat.</h1>
+          <p class="hero__lead">Produkte aus Holz, Metall und Filament – oder genau das Teil, das Sie sich vorstellen.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="produkte.html">Produkte entdecken <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+            <a class="btn btn--ghost" href="kontakt.html">Eigenes Projekt</a>
+          </div>
+        </div>
+        <div class="plate iso stage">
+          <img src="assets/logo-640.webp" srcset="assets/logo-640.webp 640w, assets/logo-1200.webp 1200w" sizes="(min-width: 960px) 560px, 92vw" width="640" height="640" fetchpriority="high" decoding="sync" alt="Alpenunikat-Logo: Würfel aus den Buchstaben M und K mit Fräse, Laser und 3D-Drucker">
+          <svg class="stage__spark stage__spark--a" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg>
+          <svg class="stage__spark stage__spark--b" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg>
+        </div>
       </div>
-      <ul class="processes">
-        <li class="process" data-reveal>
-          <span class="process__icon" aria-hidden="true">
-            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="11" y="3" width="10" height="9" rx="1"/><path d="M13 12h6v4h-6z"/><path d="M14 16v9l2 3 2-3v-9"/><path d="M14 19l4 2M14 23l4 2"/><path d="M4 28h8M20 28h8"/>
-            </svg>
-          </span>
-          <h3>CNC-Fräsen</h3>
-          <p>Formteile, Frontplatten, Schilder und Reliefs – subtraktiv aus dem Vollen gefräst, maßhaltig und belastbar.</p>
-          <ul class="tags" aria-label="Materialien"><li>Holz</li><li>MDF</li><li>Acryl</li><li>Kunststoffe</li><li>Aluminium</li></ul>
-        </li>
-        <li class="process" data-reveal>
-          <span class="process__icon" aria-hidden="true">
-            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 2v5"/><rect x="9" y="7" width="14" height="8" rx="1"/><path d="M12 15l2 4h4l2-4"/><path d="M16 19v2"/><path d="M6 25h20M8 29h16M10 21h12"/>
-            </svg>
-          </span>
-          <h3>3D-Druck</h3>
-          <p>Prototypen, Ersatzteile und Funktionsbauteile. Dank Werkzeugwechsler auch mehrfarbig oder aus mehreren Materialien in einem Druck.</p>
-          <ul class="tags" aria-label="Materialien"><li>PLA</li><li>PETG</li><li>TPU</li><li>ASA</li></ul>
-        </li>
-        <li class="process" data-reveal>
-          <span class="process__icon" aria-hidden="true">
-            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="10" y="2" width="12" height="8" rx="1"/><path d="M13 10h6l-2 4h-2z"/><path d="M16 14v9"/><path d="M16 23v6M11 26h10M12.5 22.5l7 7M19.5 22.5l-7 7"/>
-            </svg>
-          </span>
-          <h3>Lasergravur &amp; Laserschnitt</h3>
-          <p>Personalisierte Gravuren, feine Konturen und Beschriftungen – auf einem Laser, den ich selbst konstruiert und gebaut habe.</p>
-          <ul class="tags" aria-label="Materialien"><li>Holz</li><li>Leder</li><li>Karton</li><li>beschichtete Metalle</li></ul>
-        </li>
+      <ul class="processes" style="margin-top: var(--space-xl)">
+        <li><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="3" width="10" height="9" rx="1"/><path d="M13 12h6v4h-6z"/><path d="M14 16v9l2 3 2-3v-9"/><path d="M14 19l4 2M14 23l4 2"/><path d="M4 28h8M20 28h8"/></svg><div><strong>CNC-Fräsen</strong><span>Holz, Kunststoff, Aluminium</span></div></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="2" width="12" height="8" rx="1"/><path d="M13 10h6l-2 4h-2z"/><path d="M16 14v9"/><path d="M16 23v6M11 26h10M12.5 22.5l7 7M19.5 22.5l-7 7"/></svg><div><strong>Lasergravur</strong><span>Holz, Leder, beschichtete Metalle</span></div></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2v5"/><rect x="9" y="7" width="14" height="8" rx="1"/><path d="M12 15l2 4h4l2-4"/><path d="M16 19v2"/><path d="M6 25h20M8 29h16M10 21h12"/></svg><div><strong>3D-Druck</strong><span>Bis zu vier Materialien in einem Teil</span></div></li>
       </ul>
     </div>
   </section>
 
-  <!-- Maschinenpark ---------------------------------------------------- -->
-  <section class="section below-fold" id="maschinen" aria-labelledby="maschinen-title">
+  <section class="section below-fold" aria-labelledby="featured-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="kicker">Maschinenpark</p>
-        <h2 id="maschinen-title">Werkzeuge, denen ich vertraue.</h2>
-      </div>
-
-      <div class="machine-feature">
-        <figure class="blueprint" data-reveal>
-          <svg viewBox="0 0 640 420" role="img" aria-labelledby="vhf-t vhf-d">
-            <title id="vhf-t">Schematische Frontansicht der vhf 450 Classic</title>
-            <desc id="vhf-d">Portalfräse mit Maschinentisch und T-Nuten, darauf ein Holzwerkstück. Über dem Tisch läuft ein Portal, an dem die Frässpindel hin und her fährt und eine Nut ins Holz fräst.</desc>
-
-            <!-- Achsen -->
-            <g aria-hidden="true">
-              <path class="m-accent" d="M28 52h40M28 52V16"/>
-              <path class="m-accent" d="M62 46l6 6-6 6M22 22l6-6 6 6"/>
-              <text class="m-label" x="74" y="56">X</text>
-              <text class="m-label" x="24" y="10" dy="0">Z</text>
-            </g>
-
-            <!-- Grundgestell -->
-            <rect class="m-frame" x="40" y="318" width="560" height="34" rx="3"/>
-            <rect class="m-frame" x="60" y="352" width="44" height="10"/>
-            <rect class="m-frame" x="536" y="352" width="44" height="10"/>
-            <text class="m-label m-label--dim" x="320" y="340" text-anchor="middle">Maschinentisch mit T-Nuten</text>
-
-            <!-- Tisch -->
-            <rect class="m-steel" x="64" y="296" width="512" height="22"/>
-            <g class="m-dark">
-              <rect x="92" y="296" width="8" height="8"/><rect x="156" y="296" width="8" height="8"/><rect x="220" y="296" width="8" height="8"/>
-              <rect x="284" y="296" width="8" height="8"/><rect x="348" y="296" width="8" height="8"/><rect x="412" y="296" width="8" height="8"/>
-              <rect x="476" y="296" width="8" height="8"/><rect x="540" y="296" width="8" height="8"/>
-            </g>
-
-            <!-- Werkstück -->
-            <rect class="m-wood" x="150" y="270" width="340" height="26"/>
-            <path class="m-grain" d="M158 281c40-4 80 3 120 0s80-4 120 0 60 2 84-1M158 289c50 2 90-3 140 0s110 3 184-1"/>
-            <rect class="m-dark" x="228" y="270" width="184" height="6"/>
-            <text class="m-label" x="150" y="258">Werkstück</text>
-
-            <!-- Portal -->
-            <rect class="m-frame" x="84" y="96" width="40" height="200"/>
-            <rect class="m-frame" x="516" y="96" width="40" height="200"/>
-            <rect class="m-steel" x="72" y="72" width="496" height="52" rx="3"/>
-            <path class="m-thin" d="M84 86h472M84 110h472"/>
-            <path class="m-line" d="M84 98h472" stroke-dasharray="2 4"/>
-            <text class="m-label" x="568" y="60" text-anchor="end">Portal</text>
-
-            <!-- Fahrender Schlitten mit Spindel -->
-            <g class="m-carriage">
-              <rect class="m-steel" x="280" y="62" width="80" height="96" rx="3"/>
-              <g class="m-light"><circle cx="290" cy="72" r="3"/><circle cx="350" cy="72" r="3"/><circle cx="290" cy="148" r="3"/><circle cx="350" cy="148" r="3"/></g>
-              <rect class="m-frame" x="296" y="118" width="48" height="74" rx="2"/>
-              <rect class="m-light" x="300" y="150" width="40" height="80" rx="4"/>
-              <path class="m-line" d="M304 162h32M304 170h32M304 178h32M304 186h32M304 194h32"/>
-              <path class="m-steel" d="M304 230h32l-4 14h-24z"/>
-              <rect class="m-light" x="315" y="244" width="10" height="12"/>
-              <rect class="m-steel" x="316" y="256" width="8" height="20"/>
-              <path class="m-thin" d="M316 260l8 4M316 266l8 4M316 272l8 3"/>
-              <circle class="m-spark" cx="320" cy="276" r="3"/>
-              <path class="m-accent m-beam" d="M308 276l-6 -4M332 276l6 -4M312 280l-8 2M328 280l8 2" stroke-width="1.5"/>
-              <text class="m-label" x="350" y="214">Frässpindel</text>
-            </g>
-
-            <!-- Verfahrweg -->
-            <g aria-hidden="true">
-              <path class="m-thin" d="M232 388h176M232 380v16M408 380v16"/>
-              <text class="m-label" x="320" y="412" text-anchor="middle">Verfahrweg X</text>
-            </g>
-          </svg>
-          <figcaption>vhf 450 Classic – schematische Frontansicht. Portal, Frässpindel, Werkstück, Maschinentisch.</figcaption>
-        </figure>
-
-        <div class="machine-feature__copy" data-reveal>
-          <p class="kicker">Herzstück der Werkstatt</p>
-          <h3>vhf 450 Classic</h3>
-          <p>Eine Portalfräse des deutschen Herstellers vhf – gebaut für präzises Fräsen und Gravieren. Auf ihr entstehen Schilder, Frontplatten, Formteile und Reliefs aus Holz, Kunststoff und Aluminium.</p>
-          <!-- TODO: Technische Daten (Arbeitsbereich, Spindelleistung, Drehzahl) ergänzen -->
-          <dl class="spec">
-            <div><dt>Bauart</dt><dd>Portalfräse, 3 Achsen</dd></div>
-            <div><dt>Hersteller</dt><dd>vhf camfacture, Deutschland</dd></div>
-            <div><dt>Werkstoffe</dt><dd>Holz, MDF, Acryl, Kunststoffe, Aluminium</dd></div>
-            <div><dt>Typische Teile</dt><dd>Schilder, Gravuren, Frontplatten, Formteile</dd></div>
-          </dl>
-        </div>
-      </div>
-
-      <div class="machines">
-        <article class="machine" data-reveal>
-          <svg viewBox="0 0 320 200" role="img" aria-labelledby="u1-t">
-            <title id="u1-t">Schematische Darstellung des Snapmaker U1 mit vier Druckköpfen</title>
-            <rect class="m-frame" x="40" y="12" width="240" height="176" rx="8"/>
-            <rect class="m-dark" x="56" y="28" width="208" height="136" rx="2"/>
-            <path class="m-thin" d="M56 54h208"/>
-            <!-- geparkte Werkzeuge -->
-            <g>
-              <rect class="m-steel" x="196" y="32" width="16" height="18" rx="2"/><circle cx="204" cy="41" r="3" fill="hsl(220 8% 80%)"/>
-              <rect class="m-steel" x="216" y="32" width="16" height="18" rx="2"/><circle cx="224" cy="41" r="3" fill="var(--wood)"/>
-              <rect class="m-steel" x="236" y="32" width="16" height="18" rx="2"/><circle cx="244" cy="41" r="3" fill="hsl(220 8% 45%)"/>
-            </g>
-            <!-- aktiver Kopf -->
-            <rect class="m-light" x="132" y="48" width="28" height="30" rx="3"/>
-            <circle cx="146" cy="60" r="3" fill="var(--accent-primary)"/>
-            <path class="m-steel" d="M140 78h12l-4 8h-4z"/>
-            <path class="m-accent" d="M146 86v26" stroke-width="1.5"/>
-            <!-- Druckobjekt: Bergsilhouette in Schichten -->
-            <path d="M104 150l26-30 14 14 14-22 30 38z" fill="hsl(20 92% 54% / 0.85)"/>
-            <path d="M110 143h72M116 136h58M122 129h16M150 122h12" stroke="hsl(20 80% 32%)" stroke-width="1"/>
-            <rect class="m-steel" x="72" y="150" width="176" height="8"/>
-          </svg>
-          <h3>Snapmaker U1</h3>
-          <p>Ein 3D-Drucker mit automatischem Werkzeugwechsel: vier Druckköpfe, die sich während des Drucks abwechseln. So entstehen mehrfarbige Teile und Materialkombinationen ohne Spülabfall.</p>
-          <!-- TODO: Bauraum bitte bestätigen -->
-          <dl class="spec">
-            <div><dt>Verfahren</dt><dd>FDM, Multi-Material</dd></div>
-            <div><dt>Druckköpfe</dt><dd>4, automatischer Wechsel</dd></div>
-            <div><dt>Bauraum</dt><dd>270 × 270 × 270 mm</dd></div>
-          </dl>
-        </article>
-
-        <article class="machine" data-reveal>
-          <svg viewBox="0 0 320 200" role="img" aria-labelledby="laser-t">
-            <title id="laser-t">Schematische Darstellung des selbst gebauten Lasers</title>
-            <rect class="m-line" x="28" y="24" width="264" height="152" rx="4"/>
-            <path class="m-frame" d="M28 60h264v10H28z"/>
-            <rect class="m-steel" x="40" y="40" width="12" height="136"/>
-            <rect class="m-steel" x="268" y="40" width="12" height="136"/>
-            <rect class="m-light" x="146" y="48" width="36" height="34" rx="3"/>
-            <path class="m-steel" d="M156 82h16l-4 10h-8z"/>
-            <path class="m-accent m-beam" d="M164 92v50"/>
-            <path class="m-accent" d="M164 140v8M156 144h16M158 138l12 12M170 138l-12 12" stroke-width="1.5"/>
-            <rect class="m-wood" x="70" y="144" width="180" height="14"/>
-            <path d="M84 156l14-8 8 4 12-8 16 12" fill="none" stroke="hsl(22 45% 30%)" stroke-width="1.5"/>
-            <rect class="m-frame" x="56" y="158" width="208" height="10"/>
-          </svg>
-          <h3>Laser – Eigenbau</h3>
-          <p>Konstruiert, gebaut und abgestimmt in der eigenen Werkstatt. Ideal für feine Gravuren, Personalisierungen und präzise Konturschnitte in dünnen Materialien.</p>
-          <!-- TODO: Lasertyp (Diode/CO2), Leistung und Arbeitsfläche ergänzen -->
-          <dl class="spec">
-            <div><dt>Herkunft</dt><dd>Eigene Konstruktion</dd></div>
-            <div><dt>Einsatz</dt><dd>Gravieren, Markieren, Schneiden</dd></div>
-          </dl>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Anwendungen ------------------------------------------------------ -->
-  <section class="section below-fold" id="anwendungen" aria-labelledby="anwendungen-title">
-    <div class="container split">
-      <div class="split__aside section-head" data-reveal>
-        <p class="kicker">Anwendungen</p>
-        <h2 id="anwendungen-title">Was hier entsteht.</h2>
-        <p>Vom abgebrochenen Kunststoffclip bis zum gravierten Firmenschild: Wenn es sich zeichnen lässt, lässt es sich meist auch fertigen.</p>
-      </div>
-      <dl class="uses" data-reveal>
-        <div><dt>Ersatzteile</dt><dd>Nicht mehr lieferbare Teile nachkonstruiert und gedruckt oder gefräst – passgenau nach Muster oder Maß.</dd></div>
-        <div><dt>Prototypen &amp; Funktionsmuster</dt><dd>Schnell vom CAD-Modell zum greifbaren Teil, um Form und Passung zu prüfen.</dd></div>
-        <div><dt>Schilder &amp; Beschriftungen</dt><dd>Hausnummern, Türschilder, Frontplatten und Firmenschilder – gefräst oder gelasert.</dd></div>
-        <div><dt>Geschenke &amp; Personalisierung</dt><dd>Gravierte Brettchen, Namensschilder, Erinnerungsstücke – jedes ein Unikat.</dd></div>
-        <div><dt>Kleinserien</dt><dd>Halterungen, Gehäuse oder Merchandise in kleinen Stückzahlen, ohne teure Werkzeugkosten.</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- Ablauf ----------------------------------------------------------- -->
-  <section class="section below-fold" id="ablauf" aria-labelledby="ablauf-title">
-    <div class="container">
-      <div class="section-head" data-reveal>
-        <p class="kicker">Ablauf</p>
-        <h2 id="ablauf-title">Von der Idee zum fertigen Teil.</h2>
-      </div>
-      <ol class="steps">
-        <li class="step" data-reveal><h3>Anfrage</h3><p>Sie schildern Ihre Idee – mit Skizze, Foto oder fertiger Datei (STL, STEP, DXF, SVG).</p></li>
-        <li class="step" data-reveal><h3>Abstimmung</h3><p>Ich prüfe Machbarkeit, schlage Material und Verfahren vor und nenne Ihnen einen Preis.</p></li>
-        <li class="step" data-reveal><h3>Fertigung</h3><p>Konstruktion, Programmierung und Fertigung – alles in meiner Werkstatt.</p></li>
-        <li class="step" data-reveal><h3>Übergabe</h3><p>Sie erhalten Ihr Teil zur Abholung oder sicher verpackt per Versand.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- Über ------------------------------------------------------------- -->
-  <section class="section below-fold" id="ueber" aria-labelledby="ueber-title">
-    <div class="container about">
-      <div class="about__copy" data-reveal>
-        <p class="kicker">Über mich</p>
-        <h2 id="ueber-title">Hinter Alpenunikat steht Markus Kiechle.</h2>
-        <p>Alpenunikat ist mein selbständiger Betrieb. Das heißt für Sie: <strong>ein Ansprechpartner</strong> von der ersten Frage bis zum fertigen Teil – ohne Weiterreichen und ohne Umwege.</p>
-        <p>Ich fertige nicht nur mit Maschinen, ich baue sie auch: Der Laser in meiner Werkstatt ist eine eigene Konstruktion. Dieses Verständnis für Mechanik und Technik fließt in jedes Projekt ein.</p>
-      </div>
-      <aside class="monogram" data-reveal aria-label="Zum Logo">
-        <img src="assets/mark-96.webp" width="96" height="96" alt="" loading="lazy" decoding="async">
         <div>
-          <h3>M und K im Würfel</h3>
-          <p>Das Logo trägt meine Initialen. Drei Seiten des Würfels, drei Verfahren: Fräsen, Lasern, Drucken.</p>
+          <p class="kicker"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Produkte</p>
+          <h2 id="featured-title">Ausgewählte Unikate</h2>
         </div>
-      </aside>
+        <a class="link-arrow" href="produkte.html">Alle Produkte <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+      </div>
+      <ul class="products">
+<li class="product" data-cat="holz" data-reveal>
+  <div class="product__stage iso">
+    <img src="assets/products/schneidebrett.svg" width="400" height="300" alt="" loading="lazy" decoding="async">
+    <svg class="spark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg>
+  </div>
+  <div class="product__body">
+    <div class="product__meta"><span><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="2" width="12" height="8" rx="1"/><path d="M13 10h6l-2 4h-2z"/><path d="M16 14v9"/><path d="M16 23v6M11 26h10M12.5 22.5l7 7M19.5 22.5l-7 7"/></svg>Laser</span></div>
+    <h3><a href="kontakt.html?produkt=Schneidebrett%20%E2%80%9EGipfel%E2%80%9C">Schneidebrett „Gipfel“</a></h3>
+    <p>Massivholz mit gelaserter Bergsilhouette.</p>
+  </div>
+</li>
+<li class="product" data-cat="holz" data-reveal>
+  <div class="product__stage iso">
+    <img src="assets/products/wandrelief.svg" width="400" height="300" alt="" loading="lazy" decoding="async">
+    <svg class="spark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg>
+  </div>
+  <div class="product__body">
+    <div class="product__meta"><span><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="3" width="10" height="9" rx="1"/><path d="M13 12h6v4h-6z"/><path d="M14 16v9l2 3 2-3v-9"/><path d="M14 19l4 2M14 23l4 2"/><path d="M4 28h8M20 28h8"/></svg>CNC-Fräsen</span></div>
+    <h3><a href="kontakt.html?produkt=Wandrelief%20%E2%80%9EAlpenpanorama%E2%80%9C">Wandrelief „Alpenpanorama“</a></h3>
+    <p>Gefräst in drei Holzebenen.</p>
+  </div>
+</li>
+<li class="product" data-cat="schilder" data-reveal>
+  <div class="product__stage iso">
+    <img src="assets/products/hausnummer.svg" width="400" height="300" alt="" loading="lazy" decoding="async">
+    <svg class="spark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg>
+  </div>
+  <div class="product__body">
+    <div class="product__meta"><span><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="3" width="10" height="9" rx="1"/><path d="M13 12h6v4h-6z"/><path d="M14 16v9l2 3 2-3v-9"/><path d="M14 19l4 2M14 23l4 2"/><path d="M4 28h8M20 28h8"/></svg>CNC-Fräsen</span></div>
+    <h3><a href="kontakt.html?produkt=Hausnummer">Hausnummer</a></h3>
+    <p>Gefräst, mit Wunschzahl und Motiv.</p>
+  </div>
+</li>
+<li class="product" data-cat="druck" data-reveal>
+  <div class="product__stage iso">
+    <img src="assets/products/kabelhalter.svg" width="400" height="300" alt="" loading="lazy" decoding="async">
+    <svg class="spark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg>
+  </div>
+  <div class="product__body">
+    <div class="product__meta"><span><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2v5"/><rect x="9" y="7" width="14" height="8" rx="1"/><path d="M12 15l2 4h4l2-4"/><path d="M16 19v2"/><path d="M6 25h20M8 29h16M10 21h12"/></svg>3D-Druck</span></div>
+    <h3><a href="kontakt.html?produkt=Kabel-Organizer">Kabel-Organizer</a></h3>
+    <p>Ordnung für Ladekabel am Schreibtisch.</p>
+  </div>
+</li>
+      </ul>
     </div>
   </section>
 
-  <!-- Kontakt ---------------------------------------------------------- -->
-  <section class="section below-fold" id="kontakt" aria-labelledby="kontakt-title">
+  <section class="below-fold" aria-labelledby="cta-title">
     <div class="container">
-      <div class="section-head" data-reveal>
-        <p class="kicker">Kontakt</p>
-        <h2 id="kontakt-title">Erzählen Sie mir von Ihrem Projekt.</h2>
-        <p>Eine kurze Beschreibung genügt. Ich melde mich mit Rückfragen oder einem Angebot.</p>
-      </div>
-      <div class="contact">
-        <form class="form" id="contact-form" novalidate>
-          <div class="form__row">
-            <div class="field">
-              <label for="f-name">Name</label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required>
-            </div>
-            <div class="field">
-              <label for="f-mail">E-Mail</label>
-              <input id="f-mail" name="email" type="email" autocomplete="email" inputmode="email" required>
-            </div>
-          </div>
-          <fieldset class="field">
-            <legend>Welches Verfahren?</legend>
-            <div class="chips">
-              <label class="chip"><input type="radio" name="verfahren" value="CNC-Fräsen"><span>CNC-Fräsen</span></label>
-              <label class="chip"><input type="radio" name="verfahren" value="3D-Druck"><span>3D-Druck</span></label>
-              <label class="chip"><input type="radio" name="verfahren" value="Laser"><span>Laser</span></label>
-              <label class="chip"><input type="radio" name="verfahren" value="Noch offen" checked><span>Weiß ich noch nicht</span></label>
-            </div>
-          </fieldset>
-          <div class="field">
-            <label for="f-msg">Ihr Projekt</label>
-            <textarea id="f-msg" name="message" required placeholder="Was soll entstehen? Material, Maße, Stückzahl, Termin …"></textarea>
-          </div>
-          <p class="form__hint">Dateien und Skizzen können Sie im Anschluss direkt an die E-Mail anhängen.</p>
-          <div><button class="btn btn--primary" type="submit">
-            Anfrage vorbereiten
-            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
-          </button></div>
-          <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
-        </form>
-
-        <aside class="contact-aside" aria-label="Direkter Kontakt">
-          <h3>Direkt erreichen</h3>
-          <!-- TODO: echte Kontaktdaten eintragen -->
-          <dl class="spec">
-            <div><dt>Inhaber</dt><dd>Markus Kiechle</dd></div>
-            <div><dt>E-Mail</dt><dd><a href="mailto:info@alpenunikat.de" data-email>info@alpenunikat.de</a></dd></div>
-            <div><dt>Telefon</dt><dd>nach Vereinbarung</dd></div>
-            <div><dt>Werkstatt</dt><dd>Abholung nach Absprache</dd></div>
-          </dl>
-        </aside>
+      <div class="plate iso cta" data-reveal>
+        <svg class="deco-cube" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".6" stroke-linejoin="round">
+<path d="M100 4l83 48v96l-83 48-83-48V52z"/><path d="M100 22l67 38.5v79L100 178l-67-38.5v-79z"/>
+<path d="M17 52l83 48 83-48M100 100v96"/><path d="M33 60.5 100 99l67-38.5M100 99v79" opacity=".6"/></svg>
+        <div class="cta__copy">
+          <h2 id="cta-title">Ihre Idee. Mein Maschinenpark.</h2>
+          <p>Ersatzteil, Schild oder Geschenk – eine Skizze genügt.</p>
+        </div>
+        <div class="cta__actions">
+          <a class="btn btn--primary" href="kontakt.html">Projekt anfragen <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+          <a class="btn btn--ghost" href="werkstatt.html">Zur Werkstatt</a>
+        </div>
       </div>
     </div>
   </section>
@@ -828,85 +149,28 @@ fieldset.field { border: 0; padding: 0; }
 
 <footer class="site-footer">
   <div class="container">
-    <svg class="ridge" viewBox="0 0 160 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
-      <path d="M0 26h22l20-16 9 7 15-15 16 13 8-6 20 17h50"/>
-      <path d="M57 6l4 4 5-2M33 17l5-1" opacity=".6"/>
-    </svg>
-    <div class="footer-row">
+    <div class="ridge" aria-hidden="true">
+      <svg viewBox="0 0 160 40" width="160" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M0 38.25h2l34-22 14 10 26-26 28 22 14-9 34 25h8"/></svg>
+    </div>
+    <div class="footer-top">
+      <a class="brand" href="index.html">
+        <img src="assets/mark-96.webp" width="40" height="40" alt="" loading="lazy" decoding="async">
+        <span class="brand__word">ALPENUNIKAT</span>
+      </a>
+      <nav aria-label="Fußzeile">
+        <ul>
+          <li><a href="produkte.html">Produkte</a></li>
+          <li><a href="werkstatt.html">Werkstatt</a></li>
+          <li><a href="ueber.html">Über mich</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
       <p>© <span id="year">2026</span> Alpenunikat · Markus Kiechle</p>
-      <ul>
-        <li><a href="#impressum">Impressum</a></li>
-        <li><a href="#datenschutz">Datenschutz</a></li>
-        <li><a href="#top">Nach oben</a></li>
-      </ul>
+      <ul><li><a href="impressum.html">Impressum &amp; Datenschutz</a></li></ul>
     </div>
   </div>
 </footer>
-
-<script>
-{
-  const EMAIL = 'info@alpenunikat.de'; // TODO: echte Adresse
-
-  /* Mobile Navigation */
-  const toggle = document.querySelector('.nav-toggle');
-  const nav = document.getElementById('site-nav');
-  const setOpen = (open) => {
-    toggle.setAttribute('aria-expanded', String(open));
-    nav.classList.toggle('is-open', open);
-  };
-  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-  nav.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); toggle.focus(); }
-  });
-
-  /* Aktiver Navigationspunkt */
-  const links = [...nav.querySelectorAll('a[href^="#"]:not(.btn)')];
-  const sectionObserver = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      links.forEach((a) => a.toggleAttribute('aria-current', a.hash === '#' + entry.target.id));
-      links.forEach((a) => a.hasAttribute('aria-current') && a.setAttribute('aria-current', 'true'));
-    }
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  links.forEach((a) => { const s = document.querySelector(a.hash); if (s) sectionObserver.observe(s); });
-
-  /* Einblenden beim Scrollen */
-  const revealObserver = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) { entry.target.classList.add('is-visible'); revealObserver.unobserve(entry.target); }
-    }
-  }, { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('[data-reveal]').forEach((el, i) => {
-    el.style.transitionDelay = (i % 4) * 80 + 'ms';
-    revealObserver.observe(el);
-  });
-
-  /* Kontaktformular → vorbereitete E-Mail */
-  const form = document.getElementById('contact-form');
-  const status = document.getElementById('form-status');
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const invalid = [...form.elements].find((el) => el.willValidate && !el.checkValidity());
-    if (invalid) {
-      status.textContent = 'Bitte füllen Sie Name, eine gültige E-Mail-Adresse und Ihre Projektbeschreibung aus.';
-      invalid.focus();
-      return;
-    }
-    const d = new FormData(form);
-    const subject = `Anfrage ${d.get('verfahren')} – ${d.get('name')}`;
-    const body = `${d.get('message')}\n\n—\n${d.get('name')}\n${d.get('email')}`;
-    const href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    status.textContent = '';
-    status.append('Ihr E-Mail-Programm öffnet sich mit der vorbereiteten Anfrage. Falls nicht, schreiben Sie direkt an ');
-    const a = document.createElement('a');
-    a.href = href; a.textContent = EMAIL;
-    status.append(a, '.');
-    window.location.href = href;
-  });
-
-  document.getElementById('year').textContent = new Date().getFullYear();
-}
-</script>
 </body>
 </html>

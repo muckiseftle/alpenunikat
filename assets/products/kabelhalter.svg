@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Orangefarbener 3D-gedruckter Kabelhalter mit drei eingelegten Kabeln">
+<ellipse cx="200" cy="262" rx="150" ry="13" fill="#000" opacity=".16"/>
+<path d="M90 236h220c8 0 14-6 14-14v-58c0-8-6-14-14-14H90c-8 0-14 6-14 14v58c0 8 6 14 14 14z" fill="hsl(20 92% 54%)"/>
+<clipPath id="b"><path d="M90 236h220c8 0 14-6 14-14v-58c0-8-6-14-14-14H90c-8 0-14 6-14 14v58c0 8 6 14 14 14z"/></clipPath><g clip-path="url(#b)" stroke="hsl(18 85% 40%)" stroke-width="1" opacity=".35"><path d="M76 150h248" /><path d="M76 155h248" /><path d="M76 160h248" /><path d="M76 165h248" /><path d="M76 170h248" /><path d="M76 175h248" /><path d="M76 180h248" /><path d="M76 185h248" /><path d="M76 190h248" /><path d="M76 195h248" /><path d="M76 200h248" /><path d="M76 205h248" /><path d="M76 210h248" /><path d="M76 215h248" /><path d="M76 220h248" /><path d="M76 225h248" /><path d="M76 230h248" /><path d="M76 235h248" /></g>
+<g fill="hsl(18 85% 40%)"><path d="M120 150h20v26a10 10 0 0 1-20 0z"/><path d="M190 150h20v26a10 10 0 0 1-20 0z"/><path d="M260 150h20v26a10 10 0 0 1-20 0z"/></g>
+<g fill="none" stroke-linecap="round" stroke-width="9">
+<path d="M130 170c0-40-30-60-60-96" stroke="hsl(220 10% 26%)"/>
+<path d="M200 170c0-50 10-80 30-120" stroke="hsl(220 8% 74%)"/>
+<path d="M270 170c0-40 30-60 64-90" stroke="hsl(220 10% 40%)"/></g>
+<g fill="hsl(220 10% 18%)"><rect x="56" y="58" width="22" height="30" rx="4" transform="rotate(-38 67 73)"/><rect x="220" y="26" width="22" height="30" rx="4" transform="rotate(14 231 41)"/><rect x="326" y="62" width="22" height="30" rx="4" transform="rotate(42 337 77)"/></g>
+</svg>

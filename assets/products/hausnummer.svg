@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Dunkles Hausnummernschild mit gefräster Zahl 27 und orangener Bergkontur">
+<ellipse cx="200" cy="262" rx="150" ry="13" fill="#000" opacity=".16"/>
+<rect x="98" y="58" width="220" height="176" rx="12" fill="hsl(220 10% 13%)"/>
+<rect x="90" y="50" width="220" height="176" rx="12" fill="hsl(220 10% 20%)"/>
+<g fill="hsl(220 8% 52%)"><circle cx="110" cy="70" r="6"/><circle cx="290" cy="70" r="6"/><circle cx="110" cy="206" r="6"/><circle cx="290" cy="206" r="6"/></g>
+<text x="200" y="168" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="104" letter-spacing="-4" fill="hsl(220 10% 13%)" transform="translate(2 3)">27</text>
+<text x="200" y="168" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="104" letter-spacing="-4" fill="hsl(220 8% 74%)">27</text>
+<path d="M130 196l20-14 9 6 15-14 16 12 8-5 22 15h50" fill="none" stroke="hsl(20 92% 54%)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

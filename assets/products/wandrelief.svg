@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Holzrahmen mit gefrästem Bergrelief in drei Holzebenen und orangener Sonne">
+<ellipse cx="200" cy="262" rx="150" ry="13" fill="#000" opacity=".16"/>
+<rect x="64" y="36" width="272" height="216" rx="6" fill="hsl(21 46% 38%)"/>
+<rect x="78" y="50" width="244" height="188" rx="2" fill="hsl(30 45% 80%)"/>
+<circle cx="258" cy="96" r="20" fill="hsl(20 92% 54%)" opacity=".9"/>
+<path d="M78 170 120 120l22 18 40-52 36 40 24-16 80 64v64H78z" fill="hsl(28 60% 66%)"/>
+<path d="M78 190 108 168l30 14 46-40 40 34 30-18 68 36v44H78z" fill="hsl(25 52% 54%)"/>
+<path d="M78 214l44-22 36 12 44-26 52 26 30-10 38 18v26H78z" fill="hsl(21 46% 38%)"/>
+<path d="M120 120l22 18M182 86l36 40" stroke="hsl(30 40% 88%)" stroke-width="2" fill="none" opacity=".7"/>
+</svg>

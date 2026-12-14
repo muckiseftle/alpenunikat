@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Gestapelte runde Holzuntersetzer, der oberste mit graviertem Würfel">
+<ellipse cx="200" cy="262" rx="150" ry="13" fill="#000" opacity=".16"/>
+<ellipse cx="200" cy="224" rx="120" ry="46" fill="hsl(21 46% 38%)"/><ellipse cx="200" cy="214" rx="120" ry="46" fill="hsl(25 52% 54%)"/><ellipse cx="200" cy="212" rx="120" ry="46" fill="hsl(21 46% 38%)"/><ellipse cx="200" cy="202" rx="120" ry="46" fill="hsl(25 52% 54%)"/><ellipse cx="200" cy="200" rx="120" ry="46" fill="hsl(21 46% 38%)"/><ellipse cx="200" cy="190" rx="120" ry="46" fill="hsl(28 60% 66%)"/><g fill="none" stroke="hsl(18 48% 24%)" stroke-width="2.4" stroke-linejoin="round" transform="translate(200 190) scale(1 .38)">
+<path d="M0-78 68-39v78L0 78-68 39v-78z"/><path d="M-68-39 0 0l68-39M0 0v78"/></g>
+<ellipse cx="200" cy="190" rx="104" ry="39" fill="none" stroke="hsl(25 52% 54%)" stroke-width="1.5" opacity=".6"/>
+<g transform="translate(330 96)" fill="hsl(20 92% 54%)"><path d="M0-14 2-2 14 0 2 2 0 14-2 2-14 0-2-2z"/></g>
+</svg>

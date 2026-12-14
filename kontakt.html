@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt – Alpenunikat</title>
+<meta name="claude:search" content="Mehrseitige Website der Werkstatt Alpenunikat für Produkte aus CNC-Fräsen, 3D-Druck und Lasergravur: Startseite, Produktkatalog mit Filter, Werkstatt, Über mich und Kontakt. Modernes Markendesign in Stahlgrau mit Laser-Orange, hell und dunkel, mit Würfel- und Bergmotiven aus dem Logo. Ähnlich einer Maker- oder Manufaktur-Website.">
+<meta name="description" content="Anfrage an Alpenunikat: Produkt bestellen oder eigenes Projekt beschreiben.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101113">
+<meta property="og:title" content="Kontakt – Alpenunikat">
+<meta property="og:description" content="Anfrage an Alpenunikat: Produkt bestellen oder eigenes Projekt beschreiben.">
+<meta property="og:image" content="assets/og-image.jpg">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <img src="assets/mark-96.webp" width="40" height="40" alt="" decoding="async">
+      <span class="brand__word">ALPENUNIKAT<svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 5h38l4-3 2 1.5 4-3.5 4 4 2-1.5 3 2.5h43" vector-effect="non-scaling-stroke"/></svg></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="visually-hidden">Menü</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path class="bar b1" d="M4 6h16"/><path class="bar b2" d="M4 12h16"/><path class="bar b3" d="M4 18h16"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="produkte.html">Produkte</a></li>
+        <li><a href="werkstatt.html">Werkstatt</a></li>
+        <li><a href="ueber.html">Über mich</a></li>
+        <li><a class="btn btn--primary" href="kontakt.html" aria-current="page">Anfragen</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero iso" aria-labelledby="page-title">
+    <svg class="deco-cube" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".6" stroke-linejoin="round">
+<path d="M100 4l83 48v96l-83 48-83-48V52z"/><path d="M100 22l67 38.5v79L100 178l-67-38.5v-79z"/>
+<path d="M17 52l83 48 83-48M100 100v96"/><path d="M33 60.5 100 99l67-38.5M100 99v79" opacity=".6"/></svg>
+    <div class="container page-hero__inner">
+      <p class="kicker"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Kontakt</p>
+      <h1 id="page-title">Erzählen Sie mir von Ihrem Projekt.</h1>
+      <p>Ich melde mich mit Rückfragen oder einem Angebot.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Anfrageformular">
+    <div class="container contact">
+      <form class="form" id="contact-form" novalidate>
+        <div class="form__row">
+          <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="f-mail">E-Mail</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="field"><label for="f-subject">Produkt oder Projekt</label><input id="f-subject" name="subject" type="text" placeholder="z. B. Hausnummer oder eigenes Teil"></div>
+        <div class="field"><label for="f-msg">Beschreibung</label><textarea id="f-msg" name="message" required placeholder="Material, Maße, Stückzahl, Wunschtermin …"></textarea></div>
+        <div><button class="btn btn--primary" type="submit">Anfrage vorbereiten <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button></div>
+        <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+      <aside class="plate iso contact-aside" aria-labelledby="direct-title">
+        <h2 id="direct-title" style="font-size:1.25rem">Direkt erreichen</h2>
+        <!-- TODO: echte Kontaktdaten eintragen -->
+        <dl class="spec">
+          <div><dt>Inhaber</dt><dd>Markus Kiechle</dd></div>
+          <div><dt>E-Mail</dt><dd><a href="mailto:info@alpenunikat.de">info@alpenunikat.de</a></dd></div>
+          <div><dt>Dateien</dt><dd>STL, STEP, DXF, SVG</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="ridge" aria-hidden="true">
+      <svg viewBox="0 0 160 40" width="160" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M0 38.25h2l34-22 14 10 26-26 28 22 14-9 34 25h8"/></svg>
+    </div>
+    <div class="footer-top">
+      <a class="brand" href="index.html">
+        <img src="assets/mark-96.webp" width="40" height="40" alt="" loading="lazy" decoding="async">
+        <span class="brand__word">ALPENUNIKAT</span>
+      </a>
+      <nav aria-label="Fußzeile">
+        <ul>
+          <li><a href="produkte.html">Produkte</a></li>
+          <li><a href="werkstatt.html">Werkstatt</a></li>
+          <li><a href="ueber.html">Über mich</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> Alpenunikat · Markus Kiechle</p>
+      <ul><li><a href="impressum.html">Impressum &amp; Datenschutz</a></li></ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Drei Schlüsselanhänger aus Holz mit gravierten Namen">
+<ellipse cx="200" cy="262" rx="150" ry="13" fill="#000" opacity=".16"/>
+<g transform="translate(128 150) rotate(-14)">
+<circle cx="0" cy="-70" r="16" fill="none" stroke="hsl(220 8% 52%)" stroke-width="4"/><circle cx="0" cy="-70" r="16" fill="none" stroke="hsl(220 8% 74%)" stroke-width="2"/>
+<rect x="-36" y="-56" width="72" height="140" rx="14" fill="hsl(21 46% 38%)" transform="translate(4 4)"/>
+<rect x="-36" y="-56" width="72" height="140" rx="14" fill="hsl(28 60% 66%)"/>
+<circle cx="0" cy="-40" r="7" fill="hsl(21 46% 38%)"/>
+<text x="0" y="40" transform="rotate(-90 0 40)" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="22" letter-spacing="2" fill="hsl(18 48% 24%)">LENA</text>
+</g><g transform="translate(200 140) rotate(0)">
+<circle cx="0" cy="-70" r="16" fill="none" stroke="hsl(220 8% 52%)" stroke-width="4"/><circle cx="0" cy="-70" r="16" fill="none" stroke="hsl(220 8% 74%)" stroke-width="2"/>
+<rect x="-36" y="-56" width="72" height="140" rx="14" fill="hsl(21 46% 38%)" transform="translate(4 4)"/>
+<rect x="-36" y="-56" width="72" height="140" rx="14" fill="hsl(25 52% 54%)"/>
+<circle cx="0" cy="-40" r="7" fill="hsl(21 46% 38%)"/>
+<text x="0" y="40" transform="rotate(-90 0 40)" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="22" letter-spacing="2" fill="hsl(18 48% 24%)">MAX</text>
+</g><g transform="translate(272 150) rotate(14)">
+<circle cx="0" cy="-70" r="16" fill="none" stroke="hsl(220 8% 52%)" stroke-width="4"/><circle cx="0" cy="-70" r="16" fill="none" stroke="hsl(220 8% 74%)" stroke-width="2"/>
+<rect x="-36" y="-56" width="72" height="140" rx="14" fill="hsl(21 46% 38%)" transform="translate(4 4)"/>
+<rect x="-36" y="-56" width="72" height="140" rx="14" fill="hsl(28 60% 66%)"/>
+<circle cx="0" cy="-40" r="7" fill="hsl(21 46% 38%)"/>
+<text x="0" y="40" transform="rotate(-90 0 40)" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="22" letter-spacing="2" fill="hsl(18 48% 24%)">ALPEN</text>
+</g>
+</svg>
