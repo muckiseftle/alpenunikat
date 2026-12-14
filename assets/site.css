@@ -398,3 +398,105 @@ html:not(.js) .filters { display: none; }
   .product p { display: none; }
   .product__stage .spark { display: none; }
 }
+
+/* ==========================================================================
+   3D-Welt (Startseite): durch das Logo in die Produktwelt
+   Ohne JS oder bei reduzierter Bewegung: ruhige Darstellung
+   ========================================================================== */
+.world { position: relative; color-scheme: dark; color: var(--text-primary); background: var(--plate); }
+.world__stage { position: relative; isolation: isolate; overflow: clip; }
+.world__intro { display: grid; justify-items: center; align-content: center; gap: var(--space-md); padding: var(--space-xl) 1rem; text-align: center; }
+.world__logo {
+  width: min(84vw, 58vh, 560px); aspect-ratio: 1; transform-origin: 50% 31%;
+  -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent 100%);
+          mask-image: radial-gradient(closest-side, #000 78%, transparent 100%);
+}
+.world__intro h1 { font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3rem); max-width: 22ch; }
+.world__cue { display: grid; justify-items: center; gap: var(--space-xs); color: var(--text-muted); font-size: var(--fs-small); }
+.world__cue span { width: 1px; height: 40px; background: linear-gradient(var(--accent-primary), transparent); transform-origin: top; animation: cue 1.8s var(--ease-out) infinite; }
+@keyframes cue { from { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } to { transform: scaleY(1); opacity: 0; } }
+.world__space { display: grid; gap: var(--space-lg) var(--space-md); grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); width: min(100% - 2rem, 1200px); margin-inline: auto; padding-bottom: var(--space-xl); }
+.world__item { display: grid; gap: var(--space-xs); justify-items: center; text-align: center; text-decoration: none; }
+.world__item img { width: 100%; height: auto; }
+.world__item strong { font-size: 1.125rem; letter-spacing: -0.01em; }
+.world__item small { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: var(--fs-small); }
+.world__item small svg { width: 14px; height: 14px; color: var(--accent-primary); }
+.world__final { grid-column: 1 / -1; display: grid; gap: var(--space-md); justify-items: center; text-align: center; padding-top: var(--space-lg); }
+.world__final p { color: var(--text-muted); }
+.world__final .hero__actions { justify-content: center; }
+.world__floor, .world__glow, .world__hud, .world__spark { display: none; }
+
+.scene-3d .world { height: 640vh; }
+.scene-3d .world__stage { position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); perspective: 1000px; perspective-origin: 50% 46%; }
+.scene-3d .world__intro { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.scene-3d .world__intro a { pointer-events: auto; }
+.scene-3d .world__space { position: absolute; inset: 0; width: auto; display: block; padding: 0; transform-style: preserve-3d; }
+.scene-3d .world__item, .scene-3d .world__final, .scene-3d .world__spark { position: absolute; left: 50%; top: 46%; will-change: transform, opacity; opacity: 0; }
+.scene-3d .world__item { width: clamp(200px, 28vw, 380px); }
+.scene-3d .world__final { width: min(92vw, 640px); padding: 0; }
+.scene-3d .world__spark { display: block; width: 18px; height: 18px; color: var(--accent-primary); }
+.scene-3d .world__floor {
+  display: block; position: absolute; z-index: -1; left: -150%; right: -150%; top: 62%; height: 300vh;
+  transform-origin: 50% 0; opacity: var(--world-in, 0);
+  background-image: linear-gradient(hsl(220 8% 22%) 1px, transparent 1px), linear-gradient(90deg, hsl(220 8% 22%) 1px, transparent 1px);
+  background-size: 96px 96px;
+  -webkit-mask-image: linear-gradient(transparent, #000 25%);
+          mask-image: linear-gradient(transparent, #000 25%);
+}
+.scene-3d .world__glow {
+  display: block; position: absolute; inset: 0; z-index: -1; opacity: var(--world-in, 0);
+  background: radial-gradient(70% 26% at 50% 62%, hsl(20 92% 54% / 0.22), transparent 70%);
+}
+.scene-3d .world__hud {
+  display: flex; align-items: center; gap: var(--space-sm); position: absolute; z-index: 4; opacity: 0;
+  top: var(--space-md); left: 50%; width: min(100% - 2rem, 1200px); transform: translateX(-50%);
+}
+.world__track { flex: 1; max-width: 240px; height: 2px; background: hsl(220 7% 22%); border-radius: 1px; overflow: hidden; }
+.world__bar { height: 100%; background: var(--accent-primary); transform-origin: left; transform: scaleX(0); }
+
+/* ==========================================================================
+   Werkzeug-Prisma (Über mich): Fräse → Drucker → Laser
+   ========================================================================== */
+.tools__stage { display: grid; gap: var(--space-xl) var(--space-lg); align-items: center; padding-block: var(--space-xl); grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.prism-wrap { --fw: min(88vw, 520px); display: grid; justify-items: center; perspective: 1600px; }
+.prism { display: grid; gap: var(--space-md); width: 100%; }
+.prism__face { aspect-ratio: 16 / 10; display: grid; place-items: center; padding: var(--space-sm); }
+.prism__face svg { width: 100%; height: 100%; }
+.tools__copy { display: grid; gap: var(--space-lg); align-content: center; }
+.tools__text { display: grid; gap: var(--space-lg); list-style: none; padding: 0; }
+.tools__text li { display: grid; gap: var(--space-sm); }
+.tools__text p:not(.kicker) { color: var(--text-muted); font-size: var(--fs-lead); }
+.tools__text h2 { font-size: var(--fs-h1); }
+.tools__steps { display: none; }
+
+.scene-3d .tools { height: 380vh; }
+.scene-3d .tools__stage { position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); padding-block: var(--space-md); align-content: center; }
+.scene-3d .prism { position: relative; display: block; width: var(--fw); aspect-ratio: 16 / 10; transform-style: preserve-3d; will-change: transform; }
+.scene-3d .prism__face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: rotateY(calc(var(--i) * 120deg)) translateZ(calc(var(--fw) * 0.2887)); }
+.scene-3d .prism__face::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(100deg, transparent 55%, hsl(0 0% 100% / 0.04)); pointer-events: none; }
+.scene-3d .tools__text li { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(24px); transition: opacity 400ms, transform 700ms var(--ease-out), visibility 0s 400ms; }
+.scene-3d .tools__text li.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity 500ms 120ms, transform 700ms 120ms var(--ease-out); }
+.scene-3d .tools__steps { display: flex; gap: var(--space-sm); list-style: none; padding: 0; }
+.tools__steps li { flex: 1; max-width: 120px; display: grid; gap: var(--space-xs); color: var(--text-muted); font-size: var(--fs-small); transition: color 300ms; }
+.tools__steps li::before { content: ""; height: 2px; background: var(--border-strong); border-radius: 1px; transition: background-color 300ms; }
+.tools__steps li.is-active { color: var(--text-primary); }
+.tools__steps li.is-active::before { background: var(--accent-primary); }
+@media (max-width: 47.99rem) {
+  .scene-3d .tools__stage { gap: var(--space-lg); align-content: start; padding-top: var(--space-lg); }
+  .scene-3d .prism-wrap { --fw: min(88vw, 52vh, 460px); }
+  .scene-3d .tools__text h2 { font-size: var(--fs-h2); }
+  .scene-3d .tools__text p:not(.kicker) { font-size: 1rem; }
+}
+
+/* Dunkle Bühne für die Werkzeug-Szene (beide Farbmodi) */
+.plate-bg { position: relative; isolation: isolate; color-scheme: dark; color: var(--text-primary); background-color: var(--plate); }
+.plate-bg::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(40% 40% at 30% 50%, hsl(20 92% 54% / 0.14), transparent 70%),
+    repeating-linear-gradient(30deg,  hsl(220 8% 12%) 0 1px, transparent 1px 32px),
+    repeating-linear-gradient(150deg, hsl(220 8% 12%) 0 1px, transparent 1px 32px);
+}
+.scene-3d .plate-bg::before { position: sticky; display: block; top: var(--header-h); height: calc(100svh - var(--header-h)); margin-bottom: calc(-100svh + var(--header-h)); }
+.prism__face { border-color: hsl(220 7% 22%); }
+html:not(.scene-3d) .world__cue { display: none; }

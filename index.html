@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alpenunikat – Gefräst, gelasert, gedruckt</title>
-<meta name="claude:search" content="Mehrseitige Website der Werkstatt Alpenunikat für Produkte aus CNC-Fräsen, 3D-Druck und Lasergravur: Startseite, Produktkatalog mit Filter, Werkstatt, Über mich und Kontakt. Modernes Markendesign in Stahlgrau mit Laser-Orange, hell und dunkel, mit Würfel- und Bergmotiven aus dem Logo. Ähnlich einer Maker- oder Manufaktur-Website.">
+<meta name="claude:search" content="Mehrseitige Website der Werkstatt Alpenunikat für Produkte aus CNC-Fräsen, 3D-Druck und Lasergravur. Auf der Startseite fliegt man beim Scrollen durch das Logo in eine 3D-Produktwelt, auf Über mich dreht sich ein 3D-Prisma von Fräse über 3D-Drucker zum Laser. Modernes Markendesign in Stahlgrau mit Laser-Orange, hell und dunkel, mit Würfel- und Bergmotiven aus dem Logo. Ähnlich einer Maker- oder Manufaktur-Website.">
 <meta name="description" content="Produkte und Einzelanfertigungen aus der Werkstatt von Markus Kiechle: CNC-Fräsen, 3D-Druck und Lasergravur.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101113">
@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/site.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>{const d=document.documentElement;d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&CSS.supports('transform-style','preserve-3d'))d.classList.add('scene-3d')}</script>
 <script src="assets/site.js" defer></script>
 </head>
 <body>
@@ -41,89 +41,76 @@
 </header>
 
 <main id="main">
-  <section class="hero" aria-labelledby="hero-title">
-    <svg class="deco-cube" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".6" stroke-linejoin="round">
-<path d="M100 4l83 48v96l-83 48-83-48V52z"/><path d="M100 22l67 38.5v79L100 178l-67-38.5v-79z"/>
-<path d="M17 52l83 48 83-48M100 100v96"/><path d="M33 60.5 100 99l67-38.5M100 99v79" opacity=".6"/></svg>
-    <div class="container">
-      <div class="hero__grid">
-        <div class="hero__copy">
-          <p class="kicker"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Werkstatt Markus Kiechle</p>
-          <h1 id="hero-title">Gefräst, gelasert, gedruckt. Als Unikat.</h1>
-          <p class="hero__lead">Produkte aus Holz, Metall und Filament – oder genau das Teil, das Sie sich vorstellen.</p>
+  <section class="world" data-scene="world" aria-labelledby="hero-title">
+    <div class="world__stage">
+      <div class="world__floor" aria-hidden="true"></div>
+      <div class="world__glow" aria-hidden="true"></div>
+      <div class="world__hud" aria-hidden="true">
+        <span class="kicker"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Produktwelt</span>
+        <span class="world__track"><span class="world__bar" style="display:block"></span></span>
+      </div>
+      <div class="world__intro">
+        <img class="world__logo" src="assets/logo-640.webp" srcset="assets/logo-640.webp 640w, assets/logo-1200.webp 1200w" sizes="(min-width: 960px) 520px, 80vw" width="640" height="640" fetchpriority="high" decoding="sync" alt="Alpenunikat-Logo: Würfel aus den Buchstaben M und K mit Fräse, Laser und 3D-Drucker">
+        <h1 id="hero-title">Gefräst, gelasert, gedruckt. Als Unikat.</h1>
+        <p class="world__cue">Scrollen und eintauchen<span></span></p>
+      </div>
+      <div class="world__space">
+        <svg class="world__spark" data-z="0.40" data-x="1.73" data-y="-0.86" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg><svg class="world__spark" data-z="0.85" data-x="-0.59" data-y="-0.38" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg><svg class="world__spark" data-z="1.30" data-x="1.26" data-y="0.89" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg><svg class="world__spark" data-z="1.75" data-x="-0.55" data-y="-0.73" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg><svg class="world__spark" data-z="2.20" data-x="-0.81" data-y="-0.33" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg><svg class="world__spark" data-z="2.65" data-x="-1.57" data-y="-1.78" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg><svg class="world__spark" data-z="3.10" data-x="-1.32" data-y="-0.22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg><svg class="world__spark" data-z="3.55" data-x="-1.25" data-y="-0.85" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg><svg class="world__spark" data-z="4.00" data-x="-0.56" data-y="0.72" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg><svg class="world__spark" data-z="4.45" data-x="1.04" data-y="-0.36" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg><svg class="world__spark" data-z="4.90" data-x="1.23" data-y="0.12" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg><svg class="world__spark" data-z="5.35" data-x="-1.26" data-y="-0.03" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg><svg class="world__spark" data-z="5.80" data-x="0.63" data-y="0.22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg><svg class="world__spark" data-z="6.25" data-x="-1.30" data-y="-0.51" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg>
+                <a class="world__item" href="kontakt.html?produkt=Schneidebrett%20%E2%80%9EGipfel%E2%80%9C" data-z="1" data-x="-1" data-y="-0.3">
+          <img src="assets/products/schneidebrett.svg" width="400" height="300" alt="" loading="lazy" decoding="async">
+          <small><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="2" width="12" height="8" rx="1"/><path d="M13 10h6l-2 4h-2z"/><path d="M16 14v9"/><path d="M16 23v6M11 26h10M12.5 22.5l7 7M19.5 22.5l-7 7"/></svg>Laser</small>
+          <strong>Schneidebrett „Gipfel“</strong>
+        </a>
+        <a class="world__item" href="kontakt.html?produkt=Hausnummer" data-z="2" data-x="1" data-y="0.2">
+          <img src="assets/products/hausnummer.svg" width="400" height="300" alt="" loading="lazy" decoding="async">
+          <small><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="3" width="10" height="9" rx="1"/><path d="M13 12h6v4h-6z"/><path d="M14 16v9l2 3 2-3v-9"/><path d="M14 19l4 2M14 23l4 2"/><path d="M4 28h8M20 28h8"/></svg>CNC-Fräsen</small>
+          <strong>Hausnummer</strong>
+        </a>
+        <a class="world__item" href="kontakt.html?produkt=Kabel-Organizer" data-z="3" data-x="-1" data-y="0.3">
+          <img src="assets/products/kabelhalter.svg" width="400" height="300" alt="" loading="lazy" decoding="async">
+          <small><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2v5"/><rect x="9" y="7" width="14" height="8" rx="1"/><path d="M12 15l2 4h4l2-4"/><path d="M16 19v2"/><path d="M6 25h20M8 29h16M10 21h12"/></svg>3D-Druck</small>
+          <strong>Kabel-Organizer</strong>
+        </a>
+        <a class="world__item" href="kontakt.html?produkt=Wandrelief%20%E2%80%9EAlpenpanorama%E2%80%9C" data-z="4" data-x="1" data-y="-0.3">
+          <img src="assets/products/wandrelief.svg" width="400" height="300" alt="" loading="lazy" decoding="async">
+          <small><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="3" width="10" height="9" rx="1"/><path d="M13 12h6v4h-6z"/><path d="M14 16v9l2 3 2-3v-9"/><path d="M14 19l4 2M14 23l4 2"/><path d="M4 28h8M20 28h8"/></svg>CNC-Fräsen</small>
+          <strong>Wandrelief „Alpenpanorama“</strong>
+        </a>
+        <a class="world__item" href="kontakt.html?produkt=Firmen-%20%26%20T%C3%BCrschild" data-z="5" data-x="-1" data-y="0.1">
+          <img src="assets/products/firmenschild.svg" width="400" height="300" alt="" loading="lazy" decoding="async">
+          <small><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="3" width="10" height="9" rx="1"/><path d="M13 12h6v4h-6z"/><path d="M14 16v9l2 3 2-3v-9"/><path d="M14 19l4 2M14 23l4 2"/><path d="M4 28h8M20 28h8"/></svg>CNC-Fräsen</small>
+          <strong>Firmen- & Türschild</strong>
+        </a>
+        <a class="world__item" href="kontakt.html?produkt=Ersatzteil%20nach%20Ma%C3%9F" data-z="6" data-x="1" data-y="0.3">
+          <img src="assets/products/ersatzteil.svg" width="400" height="300" alt="" loading="lazy" decoding="async">
+          <small><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2v5"/><rect x="9" y="7" width="14" height="8" rx="1"/><path d="M12 15l2 4h4l2-4"/><path d="M16 19v2"/><path d="M6 25h20M8 29h16M10 21h12"/></svg>3D-Druck</small>
+          <strong>Ersatzteil nach Maß</strong>
+        </a>
+        <div class="world__final" data-z="7" data-final>
+          <h2>Jedes Stück ein Unikat.</h2>
+          <p>Wählen Sie ein Produkt – oder bringen Sie Ihre eigene Idee mit.</p>
           <div class="hero__actions">
-            <a class="btn btn--primary" href="produkte.html">Produkte entdecken <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+            <a class="btn btn--primary" href="produkte.html">Alle Produkte <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
             <a class="btn btn--ghost" href="kontakt.html">Eigenes Projekt</a>
           </div>
         </div>
-        <div class="plate iso stage">
-          <img src="assets/logo-640.webp" srcset="assets/logo-640.webp 640w, assets/logo-1200.webp 1200w" sizes="(min-width: 960px) 560px, 92vw" width="640" height="640" fetchpriority="high" decoding="sync" alt="Alpenunikat-Logo: Würfel aus den Buchstaben M und K mit Fräse, Laser und 3D-Drucker">
-          <svg class="stage__spark stage__spark--a" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg>
-          <svg class="stage__spark stage__spark--b" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg>
-        </div>
       </div>
-      <ul class="processes" style="margin-top: var(--space-xl)">
-        <li><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="3" width="10" height="9" rx="1"/><path d="M13 12h6v4h-6z"/><path d="M14 16v9l2 3 2-3v-9"/><path d="M14 19l4 2M14 23l4 2"/><path d="M4 28h8M20 28h8"/></svg><div><strong>CNC-Fräsen</strong><span>Holz, Kunststoff, Aluminium</span></div></li>
-        <li><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="2" width="12" height="8" rx="1"/><path d="M13 10h6l-2 4h-2z"/><path d="M16 14v9"/><path d="M16 23v6M11 26h10M12.5 22.5l7 7M19.5 22.5l-7 7"/></svg><div><strong>Lasergravur</strong><span>Holz, Leder, beschichtete Metalle</span></div></li>
-        <li><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2v5"/><rect x="9" y="7" width="14" height="8" rx="1"/><path d="M12 15l2 4h4l2-4"/><path d="M16 19v2"/><path d="M6 25h20M8 29h16M10 21h12"/></svg><div><strong>3D-Druck</strong><span>Bis zu vier Materialien in einem Teil</span></div></li>
-      </ul>
     </div>
   </section>
 
-  <section class="section below-fold" aria-labelledby="featured-title">
+  <section class="section below-fold" aria-labelledby="proc-title">
     <div class="container">
       <div class="section-head" data-reveal>
         <div>
-          <p class="kicker"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Produkte</p>
-          <h2 id="featured-title">Ausgewählte Unikate</h2>
+          <p class="kicker"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Verfahren</p>
+          <h2 id="proc-title">Drei Werkzeuge. Ein Ziel.</h2>
         </div>
-        <a class="link-arrow" href="produkte.html">Alle Produkte <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+        <a class="link-arrow" href="ueber.html">Werkzeuge in 3D <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
       </div>
-      <ul class="products">
-<li class="product" data-cat="holz" data-reveal>
-  <div class="product__stage iso">
-    <img src="assets/products/schneidebrett.svg" width="400" height="300" alt="" loading="lazy" decoding="async">
-    <svg class="spark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg>
-  </div>
-  <div class="product__body">
-    <div class="product__meta"><span><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="2" width="12" height="8" rx="1"/><path d="M13 10h6l-2 4h-2z"/><path d="M16 14v9"/><path d="M16 23v6M11 26h10M12.5 22.5l7 7M19.5 22.5l-7 7"/></svg>Laser</span></div>
-    <h3><a href="kontakt.html?produkt=Schneidebrett%20%E2%80%9EGipfel%E2%80%9C">Schneidebrett „Gipfel“</a></h3>
-    <p>Massivholz mit gelaserter Bergsilhouette.</p>
-  </div>
-</li>
-<li class="product" data-cat="holz" data-reveal>
-  <div class="product__stage iso">
-    <img src="assets/products/wandrelief.svg" width="400" height="300" alt="" loading="lazy" decoding="async">
-    <svg class="spark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg>
-  </div>
-  <div class="product__body">
-    <div class="product__meta"><span><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="3" width="10" height="9" rx="1"/><path d="M13 12h6v4h-6z"/><path d="M14 16v9l2 3 2-3v-9"/><path d="M14 19l4 2M14 23l4 2"/><path d="M4 28h8M20 28h8"/></svg>CNC-Fräsen</span></div>
-    <h3><a href="kontakt.html?produkt=Wandrelief%20%E2%80%9EAlpenpanorama%E2%80%9C">Wandrelief „Alpenpanorama“</a></h3>
-    <p>Gefräst in drei Holzebenen.</p>
-  </div>
-</li>
-<li class="product" data-cat="schilder" data-reveal>
-  <div class="product__stage iso">
-    <img src="assets/products/hausnummer.svg" width="400" height="300" alt="" loading="lazy" decoding="async">
-    <svg class="spark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg>
-  </div>
-  <div class="product__body">
-    <div class="product__meta"><span><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="3" width="10" height="9" rx="1"/><path d="M13 12h6v4h-6z"/><path d="M14 16v9l2 3 2-3v-9"/><path d="M14 19l4 2M14 23l4 2"/><path d="M4 28h8M20 28h8"/></svg>CNC-Fräsen</span></div>
-    <h3><a href="kontakt.html?produkt=Hausnummer">Hausnummer</a></h3>
-    <p>Gefräst, mit Wunschzahl und Motiv.</p>
-  </div>
-</li>
-<li class="product" data-cat="druck" data-reveal>
-  <div class="product__stage iso">
-    <img src="assets/products/kabelhalter.svg" width="400" height="300" alt="" loading="lazy" decoding="async">
-    <svg class="spark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 0 13.4 10.6 24 12 13.4 13.4 12 24 10.6 13.4 0 12 10.6 10.6Z"/></svg>
-  </div>
-  <div class="product__body">
-    <div class="product__meta"><span><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2v5"/><rect x="9" y="7" width="14" height="8" rx="1"/><path d="M12 15l2 4h4l2-4"/><path d="M16 19v2"/><path d="M6 25h20M8 29h16M10 21h12"/></svg>3D-Druck</span></div>
-    <h3><a href="kontakt.html?produkt=Kabel-Organizer">Kabel-Organizer</a></h3>
-    <p>Ordnung für Ladekabel am Schreibtisch.</p>
-  </div>
-</li>
+      <ul class="processes" data-reveal>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="3" width="10" height="9" rx="1"/><path d="M13 12h6v4h-6z"/><path d="M14 16v9l2 3 2-3v-9"/><path d="M14 19l4 2M14 23l4 2"/><path d="M4 28h8M20 28h8"/></svg><div><strong>CNC-Fräsen</strong><span>Holz, Kunststoff, Aluminium</span></div></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="2" width="12" height="8" rx="1"/><path d="M13 10h6l-2 4h-2z"/><path d="M16 14v9"/><path d="M16 23v6M11 26h10M12.5 22.5l7 7M19.5 22.5l-7 7"/></svg><div><strong>Lasergravur</strong><span>Holz, Leder, beschichtete Metalle</span></div></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2v5"/><rect x="9" y="7" width="14" height="8" rx="1"/><path d="M12 15l2 4h4l2-4"/><path d="M16 19v2"/><path d="M6 25h20M8 29h16M10 21h12"/></svg><div><strong>3D-Druck</strong><span>Bis zu vier Materialien in einem Teil</span></div></li>
       </ul>
     </div>
   </section>

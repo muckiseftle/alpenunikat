@@ -73,6 +73,106 @@
     });
   }
 
+
+  /* ==========================================================
+     3D-Szenen: Scroll-Fortschritt → transform / opacity
+     ========================================================== */
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const smooth = (t) => t * t * (3 - 2 * t);
+
+  const initWorld = (el) => {
+    const stage = el.querySelector('.world__stage');
+    const logo = el.querySelector('.world__logo');
+    const introText = [...el.querySelectorAll('.world__intro > :not(.world__logo)')];
+    const floor = el.querySelector('.world__floor');
+    const hud = el.querySelector('.world__hud');
+    const bar = el.querySelector('.world__bar');
+    const things = [...el.querySelectorAll('[data-z]')].map((n) => ({
+      n, z: +n.dataset.z, x: +(n.dataset.x || 0), y: +(n.dataset.y || 0), final: n.hasAttribute('data-final'),
+    }));
+    const D = 700;
+    const T = Math.max(...things.map((t) => t.z)) * D;
+    return (p) => {
+      const a = clamp(p / 0.24);              // Zoom durch das Logo
+      const b = clamp((p - 0.18) / 0.82);     // Flug durch die Produktwelt
+      const W = stage.clientWidth, H = stage.clientHeight;
+      const inn = clamp((a - 0.55) / 0.45);
+      logo.style.transform = `scale(${1 + 24 * a ** 3})`;
+      logo.style.opacity = clamp(1 - (a - 0.7) / 0.3);
+      introText.forEach((n) => { n.style.opacity = clamp(1 - a * 4); });
+      el.style.setProperty('--world-in', inn);
+      const dist = b * T;
+      floor.style.transform = `rotateX(84deg) translateY(${(dist * 0.6) % 96 - 96}px)`;
+      hud.style.opacity = clamp(b * 8) * clamp((0.97 - b) * 12);
+      bar.style.transform = `scaleX(${b})`;
+      for (const t of things) {
+        const eff = -t.z * D + dist;
+        let o = t.final
+          ? clamp((eff + 1.1 * D) / (0.7 * D))
+          : clamp((eff + 2.5 * D) / (0.8 * D)) * clamp(1 - (eff - 150) / 400);
+        o *= inn;
+        const x = t.x * Math.min(W * 0.24, 360);
+        const y = t.y * Math.min(H * 0.16, 110);
+        t.n.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, ${eff}px)`;
+        t.n.style.opacity = o;
+        t.n.style.visibility = o < 0.02 ? 'hidden' : 'visible';
+        t.n.style.pointerEvents = o > 0.6 ? 'auto' : 'none';
+      }
+    };
+  };
+
+  const initTools = (el) => {
+    const prism = el.querySelector('.prism');
+    const texts = [...el.querySelectorAll('.tools__text > li')];
+    const steps = [...el.querySelectorAll('.tools__steps > li')];
+    let current = -1;
+    return (p) => {
+      const n = texts.length;
+      const raw = p * n;
+      const k = Math.min(Math.floor(raw), n - 1);
+      const s = k < n - 1 ? smooth(clamp((raw - k - 0.45) / 0.55)) : 0;
+      const pos = k + s;
+      const apo = prism.offsetWidth * 0.2887;
+      const sway = Math.sin(p * Math.PI * n * 2) * 3;
+      prism.style.transform = `translateZ(${-apo}px) rotateX(-8deg) rotateY(${-pos * 120 + sway}deg)`;
+      const idx = Math.round(pos);
+      if (idx !== current) {
+        current = idx;
+        texts.forEach((t, i) => t.classList.toggle('is-active', i === idx));
+        steps.forEach((t, i) => t.classList.toggle('is-active', i === idx));
+      }
+    };
+  };
+
+  const sceneEls = [...document.querySelectorAll('[data-scene]')];
+  if (sceneEls.length && document.documentElement.classList.contains('scene-3d')) {
+    const header = document.querySelector('.site-header');
+    const makers = { world: initWorld, tools: initTools };
+    const scenes = sceneEls.map((el) => ({ el, update: makers[el.dataset.scene](el) }));
+    const active = new Set();
+    const sceneObserver = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const sc = scenes.find((s) => s.el === e.target);
+        if (e.isIntersecting) active.add(sc); else active.delete(sc);
+      }
+      request();
+    });
+    let ticking = false;
+    const frame = () => {
+      ticking = false;
+      const h = header ? header.offsetHeight : 0;
+      for (const sc of active) {
+        const r = sc.el.getBoundingClientRect();
+        const total = sc.el.offsetHeight - (innerHeight - h);
+        sc.update(clamp((h - r.top) / total));
+      }
+    };
+    function request() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+    scenes.forEach((sc) => { sc.update(0); sceneObserver.observe(sc.el); });
+    addEventListener('scroll', request, { passive: true });
+    addEventListener('resize', request);
+  }
+
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 }
